@@ -1,1089 +1,968 @@
 <!DOCTYPE html>
-<html lang="he" dir="rtl" class="dark">
+<html lang="he" dir="rtl">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0D10" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <meta name="apple-mobile-web-app-title" content="COURTBACK" />
-  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230B0D10'/%3E%3Ccircle cx='90' cy='90' r='54' fill='%232F80ED'/%3E%3Cpath d='M36 90h108M90 36v108' stroke='%230B0D10' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E" />
-  <link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22COURTBACK%22%2C%22short_name%22%3A%22COURTBACK%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B0D10%22%2C%22theme_color%22%3A%22%230B0D10%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22he%22%7D" />
-  <title>COURTBACK // Hevy-Style PWA</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Heebo', 'Inter', 'sans-serif'],
-            num: ['Inter', 'Heebo', 'sans-serif']
-          },
-          colors: {
-            bg: '#0B0D10',
-            card: '#14171D',
-            borderSub: '#222730',
-            hevyBlue: '#2F80ED',
-            courtOrange: '#FF6B2B',
-            okGreen: '#10B981'
-          }
-        }
-      }
-    }
-  </script>
-  <style>
-    * {
-      -webkit-tap-highlight-color: transparent;
-      box-sizing: border-box;
-    }
-    html, body {
-      background-color: #0B0D10;
-      color: #F3F4F6;
-      font-family: 'Heebo', 'Inter', sans-serif;
-      overscroll-behavior-y: none;
-      overflow-x: hidden;
-    }
-    body {
-      padding-top: env(safe-area-inset-top);
-      padding-bottom: calc(96px + env(safe-area-inset-bottom));
-      min-height: 100vh;
-    }
-    .num {
-      font-family: 'Inter', sans-serif;
-      font-variant-numeric: tabular-nums;
-    }
-    .card {
-      background-color: #14171D;
-      border: 1px solid #222730;
-    }
-    .view {
-      display: none;
-      animation: fadeIn 0.2s ease-out;
-    }
-    .view.active {
-      display: block;
-    }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .tap {
-      transition: transform 0.12s ease, opacity 0.12s ease, background-color 0.15s ease;
-    }
-    .tap:active {
-      transform: scale(0.95);
-    }
-    /* Remove number input spinners for clean mobile touch UI */
-    input[type=number]::-webkit-inner-spin-button,
-    input[type=number]::-webkit-outer-spin-button {
-      -webkit-appearance: none;
-      margin: 0;
-    }
-    input[type=number] {
-      -moz-appearance: textfield;
-    }
-    ::-webkit-scrollbar { width: 0; height: 0; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0B0D10">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="COURTBACK">
+<link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%230B0D10'/%3E%3Ccircle cx='90' cy='90' r='54' fill='%232F80ED'/%3E%3Cpath d='M36 90h108M90 36v108' stroke='%230B0D10' stroke-width='10' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="manifest" href="data:application/manifest+json,%7B%22name%22%3A%22COURTBACK%22%2C%22short_name%22%3A%22COURTBACK%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%230B0D10%22%2C%22theme_color%22%3A%22%230B0D10%22%2C%22dir%22%3A%22rtl%22%2C%22lang%22%3A%22he%22%7D">
+<title>COURTBACK</title>
+<style>
+:root{--bg:#0B0D10;--card:#14171D;--bd:#222730;--blue:#2F80ED;--orange:#FF6B2B;--green:#10B981;--t1:#F3F4F6;--t2:#CBD5E1;--t3:#94A3B8;--t4:#64748B}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--t1);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Heebo",Arial,sans-serif;overscroll-behavior-y:none;overflow-x:hidden}
+body{padding-top:env(safe-area-inset-top);padding-bottom:calc(96px + env(safe-area-inset-bottom));min-height:100vh}
+button{font-family:inherit;cursor:pointer;border:0;color:inherit;background:none}
+input,select{font-family:inherit;color:var(--t1)}
+.num{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
+.hidden{display:none!important}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.tap{transition:transform .12s ease,opacity .12s ease}
+.tap:active{transform:scale(.95)}
+.c-blue{color:var(--blue)}.c-orange{color:var(--orange)}.c-green{color:var(--green)}.c-t3{color:var(--t3)}.c-amber{color:#fbbf24}
+header{position:sticky;top:0;z-index:30;background:rgba(11,13,16,.92);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--bd);padding:12px 16px}
+.wrap{max-width:512px;margin:0 auto}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.logo{width:36px;height:36px;border-radius:12px;background:var(--blue);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}
+.brand b{font-size:14px;font-weight:800;letter-spacing:.06em;display:block;line-height:1.2}
+#headerDate{font-size:11px;color:var(--t3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pill{display:flex;align-items:center;gap:6px;padding:4px 10px;border-radius:999px;background:var(--card);border:1px solid var(--bd);font-size:10px;font-weight:700;color:var(--t2)}
+.dot{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.iconbtn{width:32px;height:32px;border-radius:12px;background:var(--card);border:1px solid var(--bd);font-size:14px}
+main{max-width:512px;margin:0 auto;padding:16px 16px 0}
+.view{display:none}
+.view.active{display:block;animation:fi .2s ease-out}
+.view>*+*{margin-top:14px}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.between{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.stack>*+*{margin-top:12px}
+h1{font-size:18px;font-weight:900;line-height:1.25;margin-top:2px}
+h2{font-size:14px;font-weight:900}
+h3{font-size:14px;font-weight:900}
+.small{font-size:11px;color:var(--t3)}
+.xs{font-size:12px;color:var(--t2);line-height:1.6}
+.badge{font-size:10px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(47,128,237,.15);color:var(--blue);border:1px solid rgba(47,128,237,.3);flex-shrink:0}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:10px}
+.week div{padding:6px 0;border-radius:12px;border:1px solid var(--bd);background:var(--bg)}
+.week div.today{background:rgba(47,128,237,.2);border-color:var(--blue)}
+.week b{display:block;font-weight:800}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.lbl{font-size:12px;font-weight:700;color:var(--t3)}
+.tag{font-size:10px;font-weight:700;padding:2px 8px;border-radius:999px}
+.big{font-size:30px;font-weight:800}
+.btn{padding:10px;border-radius:12px;font-weight:800;font-size:13px;background:var(--bg);border:1px solid var(--bd);color:var(--t2)}
+.btn.blue{background:var(--blue);border-color:var(--blue);color:#fff}
+.btn.green{background:var(--green);border-color:var(--green);color:var(--bg)}
+.btn.orange{background:var(--orange);border-color:var(--orange);color:#fff}
+.flex{display:flex;gap:8px;align-items:center}.flex>.f1{flex:1}
+input[type=number],input[type=text],select{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px;font-size:14px;font-weight:700;outline:none;width:100%}
+input:focus,select:focus{border-color:var(--blue)}
+input[type=number]{text-align:center;-moz-appearance:textfield}
+input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+.craving{width:100%;text-align:right;display:flex;align-items:center;justify-content:space-between;gap:10px;border-color:rgba(255,107,43,.4);background:rgba(255,107,43,.1)}
+.craving .ck{width:36px;height:36px;border-radius:12px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-weight:900;flex-shrink:0}
+.bar{width:100%;height:8px;background:var(--bg);border-radius:999px;overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;border-radius:999px;transition:width .3s}
+.barrow{display:flex;justify-content:space-between;font-size:11px;color:var(--t3)}
+.barrow b{color:var(--t1)}
+.ex-head{display:flex;justify-content:space-between;align-items:center}
+.sethead,.setrow{display:grid;grid-template-columns:.7fr 1fr 1.3fr 1.3fr .9fr;gap:6px;align-items:center;text-align:center}
+.sethead{font-size:10px;font-weight:700;color:var(--t3);padding-bottom:4px;border-bottom:1px solid var(--bd)}
+.setrow{padding:5px 4px;border-radius:12px;margin-top:4px}
+.setrow.done{background:rgba(16,185,129,.15)}
+.setrow input{padding:8px 2px;font-size:14px}
+.setrow .prev{font-size:11px;color:var(--t4);font-weight:600}
+.chk{width:36px;height:36px;border-radius:12px;border:1px solid var(--bd);background:var(--bg);color:var(--t3);font-weight:900;margin:0 auto}
+.chk.on{background:var(--green);border-color:var(--green);color:var(--bg)}
+.clock{font-size:60px;font-weight:800;text-align:center;letter-spacing:-.02em;padding:12px 0 0}
+.runbox{text-align:center}
+.safe{border-color:rgba(47,128,237,.4);background:rgba(47,128,237,.1)}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+.chip{flex-shrink:0;padding:8px 12px;border-radius:12px;font-size:12px;font-weight:700;border:1px solid}
+#coachMessages{height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 14px;font-size:12px;line-height:1.6;border-radius:16px}
+.msg.user{align-self:flex-start;background:var(--blue);color:#fff;font-weight:700;border-top-right-radius:4px}
+.msg.coach{align-self:flex-end;background:var(--bg);border:1px solid var(--bd);color:#E2E8F0;border-top-left-radius:4px}
+.coachform{display:flex;gap:8px;align-items:center;padding:8px}
+.coachform input{border:0;background:transparent;font-weight:500;font-size:13px}
+nav{position:fixed;bottom:0;left:0;right:0;z-index:30;background:rgba(11,13,16,.96);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-top:1px solid var(--bd);padding:8px 8px calc(10px + env(safe-area-inset-bottom))}
+nav .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.nav-btn{display:flex;flex-direction:column;align-items:center;padding:6px 0;border-radius:12px;color:var(--t3);font-weight:600;font-size:11px}
+.nav-btn svg{width:20px;height:20px;margin-bottom:2px}
+.nav-btn.active{color:var(--blue);font-weight:700}
+#restBar{position:fixed;bottom:76px;left:0;right:0;z-index:40;padding:0 12px;pointer-events:none}
+#restBar .in{pointer-events:auto;max-width:512px;margin:0 auto;background:rgba(20,23,29,.97);border:1px solid rgba(47,128,237,.6);border-radius:16px;padding:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#restBar .btn{padding:8px 10px;font-size:12px}
+.modal{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.8);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:flex;align-items:center;justify-content:center;padding:16px}
+.modal .card{max-width:384px;width:100%;border-radius:24px;padding:22px}
+.modal .stack{text-align:center}
+.steps{background:var(--bg);border:1px solid var(--bd);border-radius:16px;padding:14px;text-align:right;font-size:12px;line-height:2}
+#toast{position:fixed;top:64px;left:50%;transform:translateX(-50%);z-index:60;background:var(--card);border:1px solid var(--bd);padding:8px 16px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+svg.chart{width:100%;height:112px;overflow:visible;display:block}
+.chartbox{background:var(--bg);border:1px solid var(--bd);border-radius:12px;padding:10px}
+</style>
 </head>
-<body class="selection:bg-hevyBlue selection:text-white">
+<body>
 
-  <!-- Sticky Top App Bar -->
-  <header class="sticky top-0 z-30 bg-[#0B0D10]/90 backdrop-blur-xl border-b border-[#222730] px-4 py-3">
-    <div class="max-w-lg mx-auto flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-9 h-9 rounded-xl bg-hevyBlue flex items-center justify-center shrink-0">
-          <svg class="w-5 h-5 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4">
-            <circle cx="12" cy="12" r="9" />
-            <path d="M3 12h18M12 3v18" />
-          </svg>
-        </div>
-        <div class="min-w-0">
-          <div class="font-num font-extrabold text-sm tracking-wide text-white leading-tight">COURTBACK</div>
-          <div id="headerDate" class="text-[11px] text-slate-400 truncate">טוען תאריך...</div>
-        </div>
-      </div>
-
-      <div class="flex items-center gap-2 shrink-0">
-        <div id="autoSavePill" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#14171D] border border-[#222730] text-[10px] font-bold text-slate-300">
-          <span class="w-1.5 h-1.5 rounded-full bg-okGreen"></span>
-          <span>נשמר אוטומטית</span>
-        </div>
-        <button onclick="openPwaModal()" aria-label="התקנה כאפליקציה" class="tap w-8 h-8 rounded-xl bg-[#14171D] border border-[#222730] text-slate-300 hover:text-white flex items-center justify-center text-xs font-bold">
-          📲
-        </button>
-      </div>
+<header>
+  <div class="wrap hrow">
+    <div class="brand">
+      <div class="logo"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3v18"/></svg></div>
+      <div style="min-width:0"><b>COURTBACK</b><div id="headerDate">שישי, 18.12.2026</div></div>
     </div>
-  </header>
+    <div class="flex">
+      <div class="pill" id="autoSavePill"><span class="dot"></span><span>נשמר אוטומטית</span></div>
+      <button class="tap iconbtn" onclick="openPwaModal()" aria-label="התקנה כאפליקציה">📲</button>
+    </div>
+  </div>
+</header>
 
-  <!-- Main Content -->
-  <main class="max-w-lg mx-auto px-4 pt-4 space-y-4">
-
-    <!-- ================================================================= -->
-    <!-- TAB 1: היום (HOME / TODAY)                                         -->
-    <!-- ================================================================= -->
-    <section id="view-home" class="view active space-y-4">
-
-      <!-- Dynamic Today Card + 7-Day Strip -->
-      <div class="card rounded-2xl p-4 space-y-3">
-        <div class="flex items-start justify-between gap-2">
-          <div>
-            <div id="todayDayLabel" class="text-[11px] font-bold text-hevyBlue">היום</div>
-            <h1 id="todayTitle" class="text-lg font-black text-white leading-tight mt-0.5">טוען תוכנית...</h1>
-          </div>
-          <span id="todayBadge" class="text-[10px] font-extrabold px-2.5 py-1 rounded-full bg-hevyBlue/15 text-hevyBlue border border-hevyBlue/30 shrink-0">לו"ז</span>
-        </div>
-        <p id="todayDesc" class="text-xs text-slate-300 leading-relaxed"></p>
-        <div id="weekStrip" class="grid grid-cols-7 gap-1 pt-1 text-center text-[10px]"></div>
-      </div>
-
-      <!-- Baseline Metrics Grid: Smoke-Free & Weight -->
-      <div class="grid grid-cols-2 gap-3">
-        <!-- Smoke-Free Card -->
-        <div class="card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-400">נקי מסיגריות</span>
-            <span class="text-[10px] font-bold text-okGreen bg-okGreen/15 px-2 py-0.5 rounded-full">רצף</span>
-          </div>
-          <div class="flex items-baseline gap-1.5">
-            <span id="smokeDaysVal" class="num text-3xl font-extrabold text-white">8</span>
-            <span class="text-xs font-bold text-slate-400">ימים</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button onclick="changeSmokeDays(-1)" class="tap flex-1 py-2 rounded-xl bg-[#0B0D10] border border-[#222730] text-slate-300 font-bold text-sm">−</button>
-            <button onclick="changeSmokeDays(1)" class="tap flex-1 py-2 rounded-xl bg-okGreen text-[#0B0D10] font-black text-sm">+1</button>
-          </div>
-        </div>
-
-        <!-- Weight Card -->
-        <div class="card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-xs font-bold text-slate-400">משקל נוכחי</span>
-            <span class="text-[10px] font-bold text-hevyBlue bg-hevyBlue/15 px-2 py-0.5 rounded-full">יעד ירידה</span>
-          </div>
-          <div class="flex items-baseline gap-1">
-            <span id="weightVal" class="num text-3xl font-extrabold text-white">117.8</span>
-            <span class="text-xs font-bold text-slate-400">ק"ג</span>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <input id="weightInput" type="number" step="0.1" inputmode="decimal" placeholder="117.5"
-              class="w-full bg-[#0B0D10] border border-[#222730] focus:border-hevyBlue rounded-xl px-2.5 py-2 text-xs font-bold text-white text-center outline-none num" />
-            <button onclick="saveWeight()" class="tap px-3 py-2 rounded-xl bg-hevyBlue text-white font-bold text-xs shrink-0">עדכן</button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Daily Craving Check-in -->
-      <button onclick="openBreathingModal()" class="tap w-full card rounded-2xl p-4 flex items-center justify-between border-courtOrange/40 bg-courtOrange/10">
-        <div class="text-right">
-          <div class="text-sm font-black text-white">חוויתי חשק לסיגריה - החזקתי מעמד!</div>
-          <div class="text-[11px] text-slate-300 mt-0.5">פתח תרגיל נשימה 4-2-6 + תזכורת מים קרים</div>
-        </div>
-        <span class="w-9 h-9 rounded-xl bg-courtOrange text-white flex items-center justify-center font-black text-base shrink-0">✓</span>
-      </button>
-
-      <!-- Nutrition Quick Sync (MyNetDiary Reminder) -->
-      <div class="card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <div>
-            <h2 class="text-sm font-black text-white">תזונה יומית (יעד: ~2,250 קק"ל | 180ג' חלבון)</h2>
-            <p class="text-[11px] text-slate-400 mt-0.5">המשך לתעד מדויק ב-MyNetDiary והזן כאן סיכום מהיר</p>
-          </div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <div>
-            <label class="block text-[10px] font-bold text-slate-400 mb-1">קלוריות היום</label>
-            <input id="kcalInput" type="number" inputmode="numeric" onchange="autoSaveNutrition()"
-              class="w-full bg-[#0B0D10] border border-[#222730] focus:border-courtOrange rounded-xl px-3 py-2.5 text-sm font-extrabold text-white outline-none num" />
-          </div>
-          <div>
-            <label class="block text-[10px] font-bold text-slate-400 mb-1">חלבון (גרם)</label>
-            <input id="protInput" type="number" inputmode="numeric" onchange="autoSaveNutrition()"
-              class="w-full bg-[#0B0D10] border border-[#222730] focus:border-okGreen rounded-xl px-3 py-2.5 text-sm font-extrabold text-white outline-none num" />
-          </div>
-        </div>
-
-        <div class="space-y-1.5">
-          <div class="flex justify-between text-[11px]">
-            <span class="text-slate-400">קלוריות</span>
-            <span id="kcalBarLabel" class="num font-bold text-white">0 / 2,250</span>
-          </div>
-          <div class="w-full h-2 bg-[#0B0D10] rounded-full overflow-hidden">
-            <div id="kcalBar" class="h-full bg-courtOrange rounded-full transition-all duration-300" style="width:0%"></div>
-          </div>
-        </div>
-        <div class="space-y-1.5">
-          <div class="flex justify-between text-[11px]">
-            <span class="text-slate-400">חלבון</span>
-            <span id="protBarLabel" class="num font-bold text-okGreen">0 / 180ג'</span>
-          </div>
-          <div class="w-full h-2 bg-[#0B0D10] rounded-full overflow-hidden">
-            <div id="protBar" class="h-full bg-okGreen rounded-full transition-all duration-300" style="width:0%"></div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- TAB 2: אימון (HEVY-STYLE WORKOUT LOGGER)                           -->
-    <!-- ================================================================= -->
-    <section id="view-workout" class="view space-y-4">
-
-      <!-- Storage Status Badge -->
-      <div class="flex items-center justify-between px-1">
-        <div class="text-xs font-black text-slate-300">תיעוד אימון • שמירה חיה</div>
-        <div id="storageStatusBadge" class="text-[10px] font-bold px-2.5 py-1 rounded-full bg-okGreen/15 text-okGreen border border-okGreen/30">
-          נשמר אוטומטית ✓
-        </div>
-      </div>
-
-      <!-- Progress Sparkline Card -->
-      <div class="card rounded-2xl p-4 space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm font-black text-white">גרף התקדמות</h2>
-            <p class="text-[11px] text-slate-400">נפח או משקל לפי תרגיל</p>
-          </div>
-          <span id="chartBadge" class="num text-[11px] font-bold px-2.5 py-1 rounded-full bg-hevyBlue/15 text-hevyBlue">בסיס</span>
-        </div>
-
-        <select id="chartSelect" onchange="renderProgressChart()"
-          class="w-full bg-[#0B0D10] border border-[#222730] focus:border-hevyBlue rounded-xl px-3 py-2 text-xs font-bold text-white outline-none">
-          <option value="total">סך נפח אימון נוכחי (Total Volume)</option>
-        </select>
-
-        <div class="bg-[#0B0D10] border border-[#222730] rounded-xl p-2.5">
-          <svg id="progressSvg" class="w-full h-28 overflow-visible" viewBox="0 0 300 100"></svg>
-        </div>
-      </div>
-
-      <!-- Hevy-Style Exercise Cards Container -->
-      <div id="exercisesContainer" class="space-y-3"></div>
-
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- TAB 3: ריצה (TREADMILL INTERVAL TIMER - SAFE CAPS)                 -->
-    <!-- ================================================================= -->
-    <section id="view-run" class="view space-y-4">
-
-      <div class="card rounded-2xl p-4 border-hevyBlue/40 bg-hevyBlue/10">
-        <div class="text-xs font-black text-hevyBlue">מגבלות בטיחות קבועות</div>
-        <div class="text-sm font-bold text-white mt-0.5">הליכון בלבד • מקסימום 8.0–8.5 קמ"ש • שיפוע 0%</div>
-        <div class="text-[11px] text-slate-300 mt-1">הטיימר עובד לפי חותמת זמן אמיתית וממשיך לספור גם כשאתה יוצא מהאפליקציה.</div>
-      </div>
-
-      <div class="card rounded-2xl p-5 text-center space-y-4">
-        <div class="flex items-center justify-between text-xs">
-          <span id="runRoundPill" class="num font-bold bg-[#0B0D10] border border-[#222730] px-3 py-1 rounded-full text-slate-300">סבב 1 / 10</span>
-          <span id="runPhaseBadge" class="font-black text-okGreen">חימום הליכה</span>
-        </div>
-
-        <div class="py-3">
-          <div id="runClock" class="num text-6xl font-extrabold text-white tracking-tight">04:00</div>
-          <div id="runNextLabel" class="text-xs text-slate-400 mt-2">הבא: 30 שנ' ריצה (8.0–8.5 קמ"ש)</div>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2.5">
-          <button onclick="toggleRunTimer()" id="runPlayBtn" class="tap py-3.5 rounded-xl bg-hevyBlue text-white font-black text-sm">
-            ▶ התחל אימון
-          </button>
-          <button onclick="resetRunTimer()" class="tap py-3.5 rounded-xl bg-[#0B0D10] border border-[#222730] text-slate-300 font-bold text-sm">
-            איפוס
-          </button>
-        </div>
-
-        <div class="grid grid-cols-2 gap-2 text-[11px] text-slate-400 pt-2 border-t border-[#222730]">
-          <div class="bg-[#0B0D10] rounded-xl p-2.5">
-            <div class="font-bold text-courtOrange">ריצה קלה</div>
-            <div class="num font-bold text-white mt-0.5">30 שנ' • 8.0–8.5 קמ"ש</div>
-          </div>
-          <div class="bg-[#0B0D10] rounded-xl p-2.5">
-            <div class="font-bold text-okGreen">הליכה מהירה</div>
-            <div class="num font-bold text-white mt-0.5">1:30 דק' • שיפוע 0%</div>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ================================================================= -->
-    <!-- TAB 4: מאמן (INSTANT LOCAL COACH - NEVER STUCK)                    -->
-    <!-- ================================================================= -->
-    <section id="view-coach" class="view space-y-3">
-
-      <div class="card rounded-2xl p-3.5 flex items-center justify-between">
+<main>
+  <!-- TODAY -->
+  <section id="view-home" class="view active">
+    <div class="card stack">
+      <div class="between">
         <div>
-          <h2 class="text-sm font-black text-white">המאמן שלך • שיחה ישירה</h2>
-          <p class="text-[11px] text-slate-400">תגובה מיידית ומקצועית • מותאם ללו"ז ולגב התחתון</p>
+          <div id="todayDayLabel" class="c-blue" style="font-size:11px;font-weight:700">היום • שישי 18.12.2026</div>
+          <h1 id="todayTitle">מנוחה ושחרור גב תחתון</h1>
         </div>
-        <button onclick="clearCoach()" class="tap text-[11px] font-bold px-3 py-1.5 rounded-xl bg-[#0B0D10] border border-[#222730] text-slate-300">נקה</button>
+        <span id="todayBadge" class="badge">התאוששות</span>
       </div>
+      <p id="todayDesc" class="xs"></p>
+      <div id="weekStrip" class="week"></div>
+    </div>
 
-      <div id="coachMessages" class="card rounded-2xl p-3.5 space-y-2.5 h-[52vh] overflow-y-auto flex flex-col"></div>
-
-      <!-- Quick Chips -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-1">
-        <button onclick="askCoach('מה האימון שלי היום?')" class="tap shrink-0 px-3 py-2 rounded-xl bg-hevyBlue/15 border border-hevyBlue/35 text-xs font-bold text-hevyBlue">מה האימון שלי היום?</button>
-        <button onclick="askCoach('בא לי סיגריה עכשיו')" class="tap shrink-0 px-3 py-2 rounded-xl bg-courtOrange/15 border border-courtOrange/35 text-xs font-bold text-courtOrange">בא לי סיגריה עכשיו</button>
-        <button onclick="askCoach('מתיחות בטוחות לגב')" class="tap shrink-0 px-3 py-2 rounded-xl bg-okGreen/15 border border-okGreen/35 text-xs font-bold text-okGreen">מתיחות בטוחות לגב</button>
-      </div>
-
-      <form onsubmit="handleCoachSubmit(event)" class="card rounded-2xl p-2 flex items-center gap-2">
-        <input id="coachInput" type="text" placeholder="כתוב שאלה קצרה..."
-          class="flex-1 bg-transparent px-3 py-2 text-xs text-white placeholder-slate-500 outline-none" />
-        <button type="submit" class="tap px-4 py-2 rounded-xl bg-hevyBlue text-white font-black text-xs shrink-0">שלח</button>
-      </form>
-
-    </section>
-
-  </main>
-
-  <!-- Floating Background-Safe Rest Timer Bar -->
-  <div id="restBar" class="hidden fixed bottom-[76px] inset-x-0 z-40 px-3 pointer-events-none">
-    <div class="max-w-lg mx-auto pointer-events-auto bg-[#14171D]/95 backdrop-blur-xl border border-hevyBlue/60 rounded-2xl shadow-2xl p-3 flex items-center justify-between gap-2">
-      <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-hevyBlue/20 text-hevyBlue flex items-center justify-center font-black text-sm">⏱️</div>
-        <div>
-          <div class="text-[10px] font-bold text-slate-400">זמן מנוחה</div>
-          <div id="restClock" class="num text-xl font-extrabold text-white leading-none">02:00</div>
+    <div class="g2">
+      <div class="card stack">
+        <div class="between"><span class="lbl">נקי מסיגריות</span><span class="tag c-green" style="background:rgba(16,185,129,.15)">רצף</span></div>
+        <div class="flex" style="align-items:baseline"><span id="smokeDaysVal" class="num big">8</span><span class="lbl">ימים</span></div>
+        <div class="flex">
+          <button class="tap btn f1" onclick="changeSmokeDays(-1)">−</button>
+          <button class="tap btn green f1" onclick="changeSmokeDays(1)">+1</button>
         </div>
       </div>
-
-      <div class="flex items-center gap-1.5">
-        <button onclick="adjustRest(-15)" class="tap px-2.5 py-2 rounded-xl bg-[#0B0D10] border border-[#222730] text-xs font-bold text-slate-200">-15 שנ'</button>
-        <button onclick="adjustRest(15)" class="tap px-2.5 py-2 rounded-xl bg-[#0B0D10] border border-[#222730] text-xs font-bold text-slate-200">+15 שנ'</button>
-        <button onclick="skipRest()" class="tap px-3 py-2 rounded-xl bg-courtOrange text-white text-xs font-black">דלג</button>
+      <div class="card stack">
+        <div class="between"><span class="lbl">משקל נוכחי</span><span class="tag c-blue" style="background:rgba(47,128,237,.15)">יעד ירידה</span></div>
+        <div class="flex" style="align-items:baseline;gap:4px"><span id="weightVal" class="num big">117.8</span><span class="lbl">ק"ג</span></div>
+        <div class="flex">
+          <input id="weightInput" type="number" step="0.1" inputmode="decimal" placeholder="117.5" style="padding:8px;font-size:12px">
+          <button class="tap btn blue" style="padding:8px 12px;font-size:12px;flex-shrink:0" onclick="saveWeight()">עדכן</button>
+        </div>
       </div>
     </div>
-  </div>
 
-  <!-- Bottom Navigation (4 Thumb-Friendly Tabs) -->
-  <nav class="fixed bottom-0 inset-x-0 z-30 bg-[#0B0D10]/95 backdrop-blur-xl border-t border-[#222730] px-2 pt-2 pb-[calc(10px+env(safe-area-inset-bottom))]">
-    <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
-      <button onclick="switchTab('home')" id="nav-home" class="nav-btn tap flex flex-col items-center justify-center py-1.5 rounded-xl text-hevyBlue font-bold">
-        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg>
-        <span class="text-[11px]">היום</span>
-      </button>
-      <button onclick="switchTab('workout')" id="nav-workout" class="nav-btn tap flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold">
-        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M12 6.5v11"/></svg>
-        <span class="text-[11px]">אימון</span>
-      </button>
-      <button onclick="switchTab('run')" id="nav-run" class="nav-btn tap flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold">
-        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-7 3 2 4-5M10 14l-2-4 5-2 3 3"/></svg>
-        <span class="text-[11px]">ריצה</span>
-      </button>
-      <button onclick="switchTab('coach')" id="nav-coach" class="nav-btn tap flex flex-col items-center justify-center py-1.5 rounded-xl text-slate-400 font-semibold">
-        <svg class="w-5 h-5 mb-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        <span class="text-[11px]">מאמן</span>
-      </button>
-    </div>
-  </nav>
-
-  <!-- Breathing Guide Modal -->
-  <div id="breathingModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="card rounded-3xl max-w-sm w-full p-6 text-center space-y-4">
-      <h3 class="text-lg font-black text-white">כל הכבוד שהחזקת מעמד!</h3>
-      <p class="text-xs text-slate-300 leading-relaxed">תן לגל הפיזי לעבור (3 דקות בלבד):</p>
-      <div class="bg-[#0B0D10] border border-[#222730] rounded-2xl p-4 space-y-2 text-right text-xs text-slate-200">
-        <div><strong class="text-hevyBlue">1.</strong> שאיפה איטית דרך האף — <strong>4 שניות</strong></div>
-        <div><strong class="text-hevyBlue">2.</strong> החזקת אוויר — <strong>2 שניות</strong></div>
-        <div><strong class="text-hevyBlue">3.</strong> נשיפה ארוכה דרך הפה — <strong>6 שניות</strong></div>
-        <div><strong class="text-okGreen">4.</strong> שתה כוס מים קרים / שטוף פנים ועורף</div>
+    <button class="tap card craving" onclick="openBreathingModal()">
+      <div>
+        <div style="font-size:14px;font-weight:900">חוויתי חשק לסיגריה - החזקתי מעמד!</div>
+        <div class="small" style="color:var(--t2);margin-top:2px">תרגיל נשימה 4-2-6 + תזכורת מים קרים</div>
       </div>
-      <button onclick="closeBreathingModal()" class="tap w-full py-3 rounded-xl bg-okGreen text-[#0B0D10] font-black text-sm">הגל עבר • ממשיך נקי ✓</button>
-    </div>
-  </div>
+      <span class="ck">✓</span>
+    </button>
 
-  <!-- PWA / GitHub Pages Install Modal -->
-  <div id="pwaModal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="card rounded-3xl max-w-sm w-full p-5 space-y-3 text-right">
-      <div class="flex items-center justify-between">
-        <h3 class="text-base font-black text-white">התקנה כאפליקציה (GitHub Pages)</h3>
-        <button onclick="closePwaModal()" class="text-slate-400 text-lg font-bold">✕</button>
+    <div class="card stack">
+      <div>
+        <h2>תזונה יומית (יעד: ~2,250 קק"ל | 180 ג' חלבון)</h2>
+        <p class="small" style="margin-top:2px">מתעדים מדויק ב-MyNetDiary, וכאן רק סיכום מהיר</p>
       </div>
-      <ol class="text-xs text-slate-300 space-y-2 leading-relaxed list-decimal pr-4">
-        <li>פתח Repository חדש ב-<strong>GitHub</strong> והעלה את הקובץ בשם <code class="text-hevyBlue">index.html</code>.</li>
-        <li>כנס ל-<strong>Settings ← Pages</strong> ובחר ב-Branch: <code class="text-hevyBlue">main</code> ולחץ Save.</li>
-        <li>פתח את הקישור שנוצר בטלפון (Safari באייפון / Chrome באנדרואיד).</li>
-        <li>לחץ על <strong>שתף (Share) ← הוסף למסך הבית (Add to Home Screen)</strong>.</li>
-      </ol>
-      <p class="text-[11px] text-slate-400">אחרי ההתקנה האפליקציה תיפתח במסך מלא כמו אפליקציה רגילה, וכל הנתונים נשמרים אוטומטית בטלפון.</p>
-      <button onclick="closePwaModal()" class="tap w-full py-2.5 rounded-xl bg-hevyBlue text-white font-bold text-xs">הבנתי</button>
+      <div class="g2" style="gap:10px">
+        <div><label class="small" style="display:block;font-weight:700;margin-bottom:4px">קלוריות היום</label><input id="kcalInput" type="number" inputmode="numeric" onchange="autoSaveNutrition()"></div>
+        <div><label class="small" style="display:block;font-weight:700;margin-bottom:4px">חלבון (גרם)</label><input id="protInput" type="number" inputmode="numeric" onchange="autoSaveNutrition()"></div>
+      </div>
+      <div>
+        <div class="barrow"><span>קלוריות</span><b id="kcalBarLabel" class="num">0 / 2,250</b></div>
+        <div class="bar"><i id="kcalBar" style="width:0%;background:var(--orange)"></i></div>
+      </div>
+      <div>
+        <div class="barrow"><span>חלבון</span><b id="protBarLabel" class="num c-green">0 / 180 ג'</b></div>
+        <div class="bar"><i id="protBar" style="width:0%;background:var(--green)"></i></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WORKOUT -->
+  <section id="view-workout" class="view">
+    <div class="between" style="align-items:center;padding:0 4px">
+      <div class="xs" style="font-weight:900">תיעוד אימון • שמירה חיה</div>
+      <div id="storageStatusBadge" class="tag c-green" style="background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3)">נשמר אוטומטית ✓</div>
+    </div>
+    <div class="card stack">
+      <div class="between" style="align-items:center">
+        <div><h2>גרף התקדמות</h2><p class="small">נפח אימון לפי תרגיל</p></div>
+        <span id="chartBadge" class="badge num">בסיס</span>
+      </div>
+      <select id="chartSelect" onchange="renderProgressChart()"><option value="total">סך נפח אימון (Total Volume)</option></select>
+      <div class="chartbox"><svg id="progressSvg" class="chart" viewBox="0 0 300 100" preserveAspectRatio="none"></svg></div>
+    </div>
+    <div id="exercisesContainer"></div>
+  </section>
+
+  <!-- RUN -->
+  <section id="view-run" class="view">
+    <div class="card safe">
+      <div class="c-blue" style="font-size:12px;font-weight:900">אינטרוולים על הליכון</div>
+      <div style="font-size:14px;font-weight:700;margin-top:2px">40 שנ' ריצה ב-10 קמ"ש • 1:20 הליכה מהירה ב-4.5 קמ"ש • שיפוע 2%</div>
+      <div class="small" style="color:var(--t2);margin-top:4px">הטיימר עובד לפי חותמת זמן אמיתית וממשיך לספור גם כשהטלפון ננעל או שהאפליקציה ברקע.</div>
+    </div>
+    <div class="card runbox stack">
+      <div class="between" style="align-items:center;font-size:12px">
+        <span id="runRoundPill" class="pill num">סבב 0 / 10</span>
+        <span id="runPhaseBadge" style="font-weight:900" class="c-blue">חימום הליכה</span>
+      </div>
+      <div>
+        <div id="runClock" class="num clock">04:00</div>
+        <div id="runNextLabel" class="small" style="margin-top:8px"></div>
+      </div>
+      <div class="g2" style="gap:10px">
+        <button id="runPlayBtn" class="tap btn blue" style="padding:14px;font-size:14px;font-weight:900" onclick="toggleRunTimer()">▶ התחל אימון</button>
+        <button class="tap btn" style="padding:14px" onclick="resetRunTimer()">איפוס</button>
+      </div>
+      <div class="g2" style="gap:8px;padding-top:10px;border-top:1px solid var(--bd)">
+        <div style="background:var(--bg);border-radius:12px;padding:10px"><div class="c-orange" style="font-size:11px;font-weight:700">ריצה</div><div class="num" style="font-size:12px;font-weight:700;margin-top:2px">40 שנ' • 10 קמ"ש</div></div>
+        <div style="background:var(--bg);border-radius:12px;padding:10px"><div class="c-green" style="font-size:11px;font-weight:700">הליכה מהירה</div><div class="num" style="font-size:12px;font-weight:700;margin-top:2px">1:20 • 4.5 קמ"ש • 2%</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- COACH -->
+  <section id="view-coach" class="view">
+    <div class="card between" style="align-items:center;padding:14px">
+      <div><h2>המאמן שלך • שיחה ישירה</h2><p class="small">תגובה מיידית, בלי אינטרנט • מותאם ללו"ז ולגב התחתון</p></div>
+      <button class="tap btn" style="padding:6px 12px;font-size:11px" onclick="clearCoach()">נקה</button>
+    </div>
+    <div id="coachMessages" class="card"></div>
+    <div class="chips">
+      <button class="tap chip c-blue" style="background:rgba(47,128,237,.15);border-color:rgba(47,128,237,.35)" onclick="askCoach('מה האימון שלי היום?')">מה האימון שלי היום?</button>
+      <button class="tap chip c-orange" style="background:rgba(255,107,43,.15);border-color:rgba(255,107,43,.35)" onclick="askCoach('בא לי סיגריה עכשיו')">בא לי סיגריה עכשיו</button>
+      <button class="tap chip c-green" style="background:rgba(16,185,129,.15);border-color:rgba(16,185,129,.35)" onclick="askCoach('מתיחות בטוחות לגב')">מתיחות בטוחות לגב</button>
+    </div>
+    <form class="card coachform" onsubmit="return handleCoachSubmit(event)">
+      <input id="coachInput" type="text" placeholder="כתוב שאלה קצרה..." autocomplete="off">
+      <button type="submit" class="tap btn blue" style="flex-shrink:0;padding:8px 16px;font-size:12px">שלח</button>
+    </form>
+  </section>
+</main>
+
+<div id="restBar" class="hidden">
+  <div class="in">
+    <div class="flex" style="gap:10px">
+      <div style="width:36px;height:36px;border-radius:12px;background:rgba(47,128,237,.2);display:flex;align-items:center;justify-content:center">⏱️</div>
+      <div><div id="restLabel" class="small" style="font-weight:700">זמן מנוחה</div><div id="restClock" class="num" style="font-size:20px;font-weight:800;line-height:1.1">02:00</div></div>
+    </div>
+    <div class="flex" style="gap:6px">
+      <button class="tap btn" onclick="adjustRest(-15)">-15 שנ'</button>
+      <button class="tap btn" onclick="adjustRest(15)">+15 שנ'</button>
+      <button class="tap btn orange" onclick="skipRest()">דלג</button>
     </div>
   </div>
+</div>
 
-  <!-- Toast -->
-  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 bg-[#14171D] border border-[#222730] text-white px-4 py-2 rounded-xl shadow-2xl text-xs font-bold whitespace-nowrap"></div>
+<nav>
+  <div class="wrap">
+    <button id="nav-home" class="nav-btn tap active" onclick="switchTab('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1v-9.5z"/></svg><span>היום</span></button>
+    <button id="nav-workout" class="nav-btn tap" onclick="switchTab('workout')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6.5 6.5h11M6.5 17.5h11M4 9v6M20 9v6M12 6.5v11"/></svg><span>אימון</span></button>
+    <button id="nav-run" class="nav-btn tap" onclick="switchTab('run')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="13" cy="4" r="2"/><path d="M7 21l3-7 3 2 4-5M10 14l-2-4 5-2 3 3"/></svg><span>ריצה</span></button>
+    <button id="nav-coach" class="nav-btn tap" onclick="switchTab('coach')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg><span>מאמן</span></button>
+  </div>
+</nav>
 
-  <script>
-    // ==================== STORAGE & CONFIG ====================
-    const STORAGE_KEY = 'courtback_v4';
-    const RUN_KEY = 'courtback_run_v4';
+<div id="breathingModal" class="modal hidden">
+  <div class="card stack">
+    <h3 style="font-size:18px">כל הכבוד שהחזקת מעמד!</h3>
+    <p class="xs">תן לגל הפיזי לעבור (3 דקות בלבד):</p>
+    <div class="steps">
+      <div><b class="c-blue">1.</b> שאיפה איטית דרך האף — <b>4 שניות</b></div>
+      <div><b class="c-blue">2.</b> החזקת אוויר — <b>2 שניות</b></div>
+      <div><b class="c-blue">3.</b> נשיפה ארוכה דרך הפה — <b>6 שניות</b></div>
+      <div><b class="c-green">4.</b> שתה כוס מים קרים / שטוף פנים ועורף</div>
+    </div>
+    <button class="tap btn green" style="width:100%;padding:12px" onclick="closeBreathingModal()">הגל עבר • ממשיך נקי ✓</button>
+  </div>
+</div>
 
-    let hasLocalStorage = false;
-    function checkLocalStorage() {
-      try {
-        const testKey = '__cb_test__';
-        localStorage.setItem(testKey, '1');
-        localStorage.removeItem(testKey);
-        hasLocalStorage = true;
-      } catch (e) {
-        hasLocalStorage = false;
-      }
-      return hasLocalStorage;
+<div id="pwaModal" class="modal hidden">
+  <div class="card stack" style="text-align:right">
+    <div class="between" style="align-items:center"><h3>התקנה כאפליקציה</h3><button onclick="closePwaModal()" style="font-size:18px;color:var(--t3)">✕</button></div>
+    <ol class="xs" style="padding-right:18px;line-height:2">
+      <li>פתח את האתר ב-<b>Safari</b> באייפון.</li>
+      <li>לחץ על <b>שתף (Share)</b>.</li>
+      <li>בחר <b>הוסף למסך הבית (Add to Home Screen)</b>.</li>
+    </ol>
+    <p class="small">אחרי ההתקנה האפליקציה נפתחת במסך מלא, והנתונים נשמרים אוטומטית בטלפון.</p>
+    <button class="tap btn blue" style="width:100%" onclick="closePwaModal()">הבנתי</button>
+  </div>
+</div>
+
+<div id="toast" class="hidden"></div>
+
+<script>
+(function () {
+  'use strict';
+
+  // ==================== CONFIG ====================
+  var STORAGE_KEY = 'courtback_v4';
+  var RUN_KEY = 'courtback_run_v4';
+  var NAME_PREFIX = 'COURTBACK_STATE:';
+  var FALLBACK_DATE = { y: 2026, m: 12, d: 18, dow: 5 }; // שישי 18.12.2026
+
+  var HEB_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
+  var HEB_SHORT = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
+
+  var RUN_DESC = 'אינטרוולים על הליכון: 40 שנ\' ריצה ב-10 קמ"ש / 1:20 דק\' הליכה מהירה ב-4.5 קמ"ש בשיפוע 2%.';
+  var REST_DESC = '5 דק\' הליכה קלה, משיכת ברכיים לחזה (2×20–30 שנ\' לכל צד), וחתול-פרה עדין (2×8–10).';
+  var LIFT_DESC = 'מכונות רגליים (2 סטים, 2 דק\' מנוחה) + ליבה וגב תחתון (3 סטים, דקה מנוחה).';
+  var RUN_PLAN = { short: 'ריצה', color: 'c-blue', title: 'ריצה-הליכה (הליכון)', badge: '10 קמ"ש / 4.5', desc: RUN_DESC };
+  var REST_PLAN = { short: 'שחרור', color: 'c-green', title: 'מנוחה ושחרור גב תחתון', badge: 'התאוששות', desc: REST_DESC };
+  var LIFT_PLAN = { short: 'כוח', color: 'c-orange', title: 'כוח: רגליים + ליבה וגב תחתון', badge: 'חדר כושר', desc: LIFT_DESC };
+  var SCHEDULE = {
+    0: RUN_PLAN, 1: REST_PLAN, 2: LIFT_PLAN, 3: RUN_PLAN, 4: REST_PLAN, 5: LIFT_PLAN,
+    6: { short: 'מנוחה', color: 'c-t3', title: 'מנוחה מוחלטת', badge: 'יום חופשי', desc: 'הגוף בונה שריר ומנקה ריאות רק במנוחה. תאכל מסודר ותשתה מים.' }
+  };
+
+  var EXERCISES = [
+    { id: 'leg_press', name: 'לחיצת רגליים (Leg Press)', unit: 'חזרות', restSec: 120, defaultSets: [{ w: 60, r: 12 }, { w: 60, r: 12 }] },
+    { id: 'leg_curl', name: 'כפיפת ברכיים (Leg Curl)', unit: 'חזרות', restSec: 120, defaultSets: [{ w: 35, r: 12 }, { w: 35, r: 12 }] },
+    { id: 'leg_ext', name: 'פשיטת ברכיים (Leg Extension)', unit: 'חזרות', restSec: 120, defaultSets: [{ w: 40, r: 12 }, { w: 40, r: 12 }] },
+    { id: 'calf_raise', name: 'הרמות תאומים (Calf Raises)', unit: 'חזרות', restSec: 120, defaultSets: [{ w: 40, r: 15 }, { w: 40, r: 15 }] },
+    { id: 'dead_bug', name: 'Dead Bug (ליבה וגב תחתון)', unit: 'חזרות', restSec: 60, defaultSets: [{ w: 0, r: 8 }, { w: 0, r: 8 }, { w: 0, r: 8 }] },
+    { id: 'glute_bridge', name: 'הרמות אגן (Glute Bridge)', unit: 'חזרות', restSec: 60, defaultSets: [{ w: 0, r: 12 }, { w: 0, r: 12 }, { w: 0, r: 12 }] },
+    { id: 'plank', name: 'פלאנק (Plank)', unit: "שנ'", restSec: 60, defaultSets: [{ w: 0, r: 35 }, { w: 0, r: 35 }, { w: 0, r: 35 }] }
+  ];
+
+  // תור הריצה: חימום, 10 סבבים של 40 שנ' ריצה + 80 שנ' הליכה, שחרור
+  var RUN_ROUNDS = 10;
+  var RUN_QUEUE = (function () {
+    var q = [{ label: 'חימום הליכה', sec: 240, round: 0, cls: 'c-blue', next: 'הבא: 40 שנ\' ריצה (10 קמ"ש)' }];
+    for (var i = 1; i <= RUN_ROUNDS; i++) {
+      q.push({ label: 'ריצה • 10 קמ"ש', sec: 40, round: i, cls: 'c-orange', next: 'הבא: 1:20 הליכה מהירה (4.5 קמ"ש, שיפוע 2%)' });
+      q.push({ label: 'הליכה מהירה • 4.5 קמ"ש • 2%', sec: 80, round: i, cls: 'c-green', next: i < RUN_ROUNDS ? 'הבא: 40 שנ\' ריצה (10 קמ"ש)' : 'הבא: הליכת שחרור' });
     }
-    checkLocalStorage();
+    q.push({ label: 'הליכת שחרור', sec: 180, round: RUN_ROUNDS, cls: 'c-blue', next: 'סיום האימון' });
+    return q;
+  })();
 
-    function updateStorageBadge() {
-      const badge = document.getElementById('storageStatusBadge');
-      if (!badge) return;
-      if (hasLocalStorage) {
-        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-okGreen/15 text-okGreen border border-okGreen/30';
-        badge.textContent = 'נשמר אוטומטית ✓';
-      } else {
-        badge.className = 'text-[10px] font-bold px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-400 border border-amber-500/30';
-        badge.textContent = 'מצב תצוגה מקדימה - העלה ל-GitHub לשמירה קבועה';
-      }
+  // ==================== SAFE HELPERS ====================
+  function $(id) { try { return document.getElementById(id); } catch (e) { return null; } }
+  function safe(fn, fallback) { try { return fn(); } catch (e) { return fallback; } }
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function num(v, d) { var n = parseFloat(v); return isFinite(n) ? n : (d || 0); }
+
+  var hasLocalStorage = false;
+  function checkLocalStorage() {
+    try {
+      var k = '__cb_test__';
+      window.localStorage.setItem(k, '1');
+      window.localStorage.removeItem(k);
+      hasLocalStorage = true;
+    } catch (e) { hasLocalStorage = false; }
+    return hasLocalStorage;
+  }
+  function lsGet(key) { try { return hasLocalStorage ? window.localStorage.getItem(key) : null; } catch (e) { return null; } }
+  function lsSet(key, val) { try { if (hasLocalStorage) window.localStorage.setItem(key, val); return true; } catch (e) { hasLocalStorage = false; return false; } }
+
+  function readWindowName() {
+    try {
+      var n = window.name;
+      if (!n || n.indexOf(NAME_PREFIX) !== 0) return null;
+      return JSON.parse(n.slice(NAME_PREFIX.length));
+    } catch (e) { return null; }
+  }
+  function writeWindowName(obj) {
+    try { window.name = NAME_PREFIX + JSON.stringify(obj); } catch (e) {}
+  }
+
+  // ==================== DATE (never stuck) ====================
+  function getTodayInfo() {
+    var y, m, d, dow;
+    try {
+      var now = new Date();
+      if (isNaN(now.getTime())) throw new Error('bad date');
+      y = now.getFullYear(); m = now.getMonth() + 1; d = now.getDate(); dow = now.getDay();
+    } catch (e) {
+      y = FALLBACK_DATE.y; m = FALLBACK_DATE.m; d = FALLBACK_DATE.d; dow = FALLBACK_DATE.dow;
     }
-
-    function readWindowNameState() {
-      try {
-        if (!window.name || !window.name.startsWith('COURTBACK_STATE:')) return null;
-        return JSON.parse(window.name.slice('COURTBACK_STATE:'.length));
-      } catch (e) {
-        return null;
-      }
-    }
-
-    function writeWindowNameState(obj) {
-      try {
-        window.name = 'COURTBACK_STATE:' + JSON.stringify(obj);
-      } catch (e) {}
-    }
-
-    const HEB_DAYS = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
-    const HEB_SHORT = ["א'", "ב'", "ג'", "ד'", "ה'", "ו'", "ש'"];
-
-    const SCHEDULE = {
-      0: { short: 'ריצה', color: 'text-hevyBlue', title: 'ריצה-הליכה (הליכון בלבד)', badge: '8.0–8.5 קמ"ש', desc: 'אינטרוולים על הליכון בשיפוע 0% בלבד: 30 שנ\' ריצה / 1:30 דק\' הליכה מהירה.' },
-      1: { short: 'שחרור', color: 'text-okGreen', title: 'מנוחה ושחרור גב תחתון', badge: 'התאוששות', desc: '5 דק\' הליכה קלה, משיכת ברכיים לחזה (2×20–30 שנ\' לכל צד), וחתול-פרה עדין (2×8–10).' },
-      2: { short: 'כוח', color: 'text-courtOrange', title: 'כוח: רגליים + ליבה וגב תחתון', badge: 'חדר כושר', desc: 'מכונות רגליים (2 סטים, 2 דק\' מנוחה) + ליבה וגב תחתון (3 סטים, דקה מנוחה).' },
-      3: { short: 'ריצה', color: 'text-hevyBlue', title: 'ריצה-הליכה (הליכון בלבד)', badge: '8.0–8.5 קמ"ש', desc: 'אינטרוולים על הליכון בשיפוע 0% בלבד: 30 שנ\' ריצה / 1:30 דק\' הליכה מהירה.' },
-      4: { short: 'שחרור', color: 'text-okGreen', title: 'מנוחה ושחרור גב תחתון', badge: 'התאוששות', desc: '5 דק\' הליכה קלה, משיכת ברכיים לחזה (2×20–30 שנ\' לכל צד), וחתול-פרה עדין (2×8–10).' },
-      5: { short: 'כוח', color: 'text-courtOrange', title: 'כוח: רגליים + ליבה וגב תחתון', badge: 'חדר כושר', desc: 'מכונות רגליים (2 סטים, 2 דק\' מנוחה) + ליבה וגב תחתון (3 סטים, דקה מנוחה).' },
-      6: { short: 'מנוחה', color: 'text-slate-400', title: 'מנוחה מוחלטת', badge: 'יום חופשי', desc: 'הגוף בונה שריר ומנקה ריאות רק במנוחה. תאכל מסודר ותשתה מים.' }
+    return {
+      dayIdx: dow,
+      dayName: HEB_DAYS[dow],
+      dateStr: pad2(d) + '.' + pad2(m) + '.' + y,
+      iso: y + '-' + pad2(m) + '-' + pad2(d),
+      plan: SCHEDULE[dow] || SCHEDULE[5]
     };
+  }
 
-    const EXERCISES = [
-      { id: 'leg_press', name: 'לחיצת רגליים (Leg Press)', unit: 'חזרות', restSec: 120, defaultSets: [{ w: 60, r: 12 }, { w: 60, r: 12 }] },
-      { id: 'leg_curl', name: 'כפיפת ברכיים (Leg Curl)', unit: 'חזרות', restSec: 120, defaultSets: [{ w: 35, r: 12 }, { w: 35, r: 12 }] },
-      { id: 'leg_ext', name: 'פשיטת ברכיים (Leg Extension)', unit: 'חזרות', restSec: 120, defaultSets: [{ w: 40, r: 12 }, { w: 40, r: 12 }] },
-      { id: 'calf_raise', name: 'הרמות תאומים (Calf Raises)', unit: 'חזרות', restSec: 120, defaultSets: [{ w: 40, r: 15 }, { w: 40, r: 15 }] },
-      { id: 'dead_bug', name: 'Dead Bug (ליבה וגב תחתון)', unit: 'חזרות', restSec: 60, defaultSets: [{ w: 0, r: 8 }, { w: 0, r: 8 }, { w: 0, r: 8 }] },
-      { id: 'glute_bridge', name: 'הרמות אגן (Glute Bridge)', unit: 'חזרות', restSec: 60, defaultSets: [{ w: 0, r: 12 }, { w: 0, r: 12 }, { w: 0, r: 12 }] },
-      { id: 'plank', name: 'פלאנק (Plank)', unit: 'שנ\'', restSec: 60, defaultSets: [{ w: 0, r: 35 }, { w: 0, r: 35 }, { w: 0, r: 35 }] }
-    ];
+  // ==================== STATE ====================
+  function buildDefaultSetsMap() {
+    var map = {};
+    EXERCISES.forEach(function (ex) {
+      map[ex.id] = ex.defaultSets.map(function (s) { return { weight: s.w, reps: s.r, done: false }; });
+    });
+    return map;
+  }
 
-    function buildDefaultSetsMap() {
-      const map = {};
-      EXERCISES.forEach(ex => {
-        map[ex.id] = ex.defaultSets.map(s => ({ weight: s.w, reps: s.r, done: false }));
+  var state = {
+    activeTab: 'home',
+    smokeFreeDays: 8,
+    weight: 117.8,
+    kcal: 0,
+    prot: 0,
+    workoutSets: buildDefaultSetsMap(),
+    history: {},
+    coachChat: [],
+    restEndTime: 0,
+    restTotalSeconds: 0,
+    restLabel: ''
+  };
+
+  function sanitizeState() {
+    var tabs = ['home', 'workout', 'run', 'coach'];
+    if (tabs.indexOf(state.activeTab) < 0) state.activeTab = 'home';
+    state.smokeFreeDays = Math.max(0, Math.floor(num(state.smokeFreeDays, 8)));
+    state.weight = num(state.weight, 117.8) || 117.8;
+    state.kcal = Math.max(0, num(state.kcal, 0));
+    state.prot = Math.max(0, num(state.prot, 0));
+    if (!state.workoutSets || typeof state.workoutSets !== 'object') state.workoutSets = {};
+    var defaults = buildDefaultSetsMap();
+    EXERCISES.forEach(function (ex) {
+      var arr = state.workoutSets[ex.id];
+      if (!Array.isArray(arr) || arr.length === 0) { state.workoutSets[ex.id] = defaults[ex.id]; return; }
+      state.workoutSets[ex.id] = arr.map(function (s) {
+        s = s || {};
+        return { weight: Math.max(0, num(s.weight, 0)), reps: Math.max(0, num(s.reps, 0)), done: !!s.done };
       });
-      return map;
+    });
+    if (!state.history || typeof state.history !== 'object' || Array.isArray(state.history)) state.history = {};
+    if (!Array.isArray(state.coachChat)) state.coachChat = [];
+    state.coachChat = state.coachChat.filter(function (c) { return c && typeof c.text === 'string'; });
+    state.restEndTime = num(state.restEndTime, 0);
+    state.restTotalSeconds = num(state.restTotalSeconds, 0);
+    if (typeof state.restLabel !== 'string') state.restLabel = '';
+  }
+
+  function loadState() {
+    var parsed = null;
+    try {
+      var raw = lsGet(STORAGE_KEY) || lsGet('courtback_state_v2') || lsGet('courtback_hevy_pwa_v1');
+      if (raw) parsed = JSON.parse(raw);
+    } catch (e) { parsed = null; }
+    if (!parsed || typeof parsed !== 'object') parsed = readWindowName();
+    if (parsed && typeof parsed === 'object') {
+      try { for (var k in parsed) { if (Object.prototype.hasOwnProperty.call(parsed, k)) state[k] = parsed[k]; } } catch (e) {}
     }
-
-    function getTodayInfo() {
-      const now = new Date();
-      const d = now.getDay();
-      const dd = String(now.getDate()).padStart(2, '0');
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const yyyy = now.getFullYear();
-      return {
-        dayIdx: d,
-        dayName: HEB_DAYS[d],
-        dateStr: `${dd}.${mm}.${yyyy}`,
-        iso: `${yyyy}-${mm}-${dd}`,
-        plan: SCHEDULE[d]
-      };
+    sanitizeState();
+    if (state.coachChat.length === 0) {
+      var t = getTodayInfo();
+      state.coachChat.push({
+        role: 'coach',
+        text: 'היי אחי, היום יום ' + t.dayName + ' (' + t.dateStr + '). בתוכנית: ' + t.plan.title + '. כל מה שתזין באימון נשמר אוטומטית. איך הגב מרגיש היום?'
+      });
     }
+  }
 
-    let state = {
-      activeTab: 'home',
-      smokeFreeDays: 8,
-      weight: 117.8,
-      kcal: 0,
-      prot: 0,
-      workoutSets: buildDefaultSetsMap(),
-      history: {}, // { [exId]: [{ date, volume, maxWeight }] }
-      coachChat: [],
-      restEndTime: 0,
-      restTotalSeconds: 0,
-      restLabel: ''
-    };
+  var savePillTimer = null;
+  function flashAutoSave() {
+    var pill = $('autoSavePill');
+    if (!pill) return;
+    pill.innerHTML = '<span class="dot"></span><span>נשמר ✓</span>';
+    clearTimeout(savePillTimer);
+    savePillTimer = setTimeout(function () {
+      pill.innerHTML = '<span class="dot"></span><span>נשמר אוטומטית</span>';
+    }, 1400);
+  }
 
-    function loadState() {
-      let parsed = null;
-      try {
-        if (hasLocalStorage) {
-          const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('courtback_state_v2') || localStorage.getItem('courtback_hevy_pwa_v1');
-          if (raw) parsed = JSON.parse(raw);
-        }
-      } catch (e) {}
-
-      if (!parsed) {
-        parsed = readWindowNameState();
-      }
-
-      if (parsed && typeof parsed === 'object') {
-        state = { ...state, ...parsed };
-        if (!state.activeTab) state.activeTab = 'home';
-        if (!state.workoutSets) state.workoutSets = buildDefaultSetsMap();
-        if (!state.history) state.history = {};
-        if (!Array.isArray(state.coachChat)) state.coachChat = [];
-        if (typeof state.restEndTime !== 'number') state.restEndTime = 0;
-        if (typeof state.restTotalSeconds !== 'number') state.restTotalSeconds = 0;
-        if (typeof state.restLabel !== 'string') state.restLabel = '';
-      }
-
-      if (state.coachChat.length === 0) {
-        const t = getTodayInfo();
-        state.coachChat.push({
-          role: 'coach',
-          text: `היי אחי, היום יום ${t.dayName} (${t.dateStr}). בתוכנית: ${t.plan.title}. כל מה שתזין באימון נשמר אוטומטית. איך הגב מרגיש היום?`
-        });
-      }
+  function updateStorageBadge() {
+    var badge = $('storageStatusBadge');
+    if (!badge) return;
+    if (hasLocalStorage) {
+      badge.className = 'tag c-green';
+      badge.style.cssText = 'background:rgba(16,185,129,.15);border:1px solid rgba(16,185,129,.3)';
+      badge.textContent = 'נשמר אוטומטית ✓';
+    } else {
+      badge.className = 'tag c-amber';
+      badge.style.cssText = 'background:rgba(245,158,11,.15);border:1px solid rgba(245,158,11,.3)';
+      badge.textContent = 'שמירה זמנית (האחסון חסום בדפדפן)';
     }
+  }
 
-    function saveState() {
-      try {
-        const serialized = JSON.stringify(state);
-        if (hasLocalStorage) {
-          localStorage.setItem(STORAGE_KEY, serialized);
-        }
-      } catch (e) {
-        hasLocalStorage = false;
-      }
-      writeWindowNameState(state);
-      updateStorageBadge();
-      flashAutoSave();
-    }
-      } catch (e) {}
+  function saveState() {
+    try {
+      var s = JSON.stringify(state);
+      lsSet(STORAGE_KEY, s);
+    } catch (e) {}
+    writeWindowName(state);
+    updateStorageBadge();
+    flashAutoSave();
+  }
 
-      if (state.coachChat.length === 0) {
-        const t = getTodayInfo();
-        state.coachChat.push({
-          role: 'coach',
-          text: `היי אחי, היום יום ${t.dayName} (${t.dateStr}). בתוכנית: ${t.plan.title}. כל מה שתזין באימון נשמר אוטומטית. איך הגב מרגיש היום?`
-        });
-      }
-    }
+  function toast(msg) {
+    var el = $('toast');
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.remove('hidden');
+    clearTimeout(toast._t);
+    toast._t = setTimeout(function () { el.classList.add('hidden'); }, 2400);
+  }
 
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        flashAutoSave();
-      } catch (e) {}
-    }
+  function fmtMMSS(sec) {
+    var s = Math.max(0, Math.ceil(sec));
+    return pad2(Math.floor(s / 60)) + ':' + pad2(s % 60);
+  }
 
-    let savePillTimer = null;
-    function flashAutoSave() {
-      const pill = document.getElementById('autoSavePill');
-      if (!pill) return;
-      pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-okGreen"></span><span>נשמר ✓</span>`;
-      clearTimeout(savePillTimer);
-      savePillTimer = setTimeout(() => {
-        pill.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-okGreen"></span><span>נשמר אוטומטית</span>`;
-      }, 1400);
-    }
+  function playBeep() {
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      var ctx = new Ctx();
+      var osc = ctx.createOscillator(), gain = ctx.createGain();
+      osc.connect(gain); gain.connect(ctx.destination);
+      osc.frequency.setValueAtTime(880, ctx.currentTime);
+      gain.gain.setValueAtTime(0.25, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
+      osc.start(); osc.stop(ctx.currentTime + 0.35);
+    } catch (e) {}
+  }
+  function notifyUser(title, body) {
+    try { if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } catch (e) {}
+    playBeep();
+    try { if ('Notification' in window && Notification.permission === 'granted') new Notification(title, { body: body }); } catch (e) {}
+  }
+  function requestNotifPermission() {
+    try { if ('Notification' in window && Notification.permission === 'default') Notification.requestPermission(); } catch (e) {}
+  }
 
-    function toast(msg) {
-      const el = document.getElementById('toast');
-      el.textContent = msg;
-      el.classList.remove('hidden');
-      clearTimeout(window._tt);
-      window._tt = setTimeout(() => el.classList.add('hidden'), 2400);
-    }
-
-    function fmtMMSS(sec) {
-      const s = Math.max(0, Math.ceil(sec));
-      return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
-    }
-
-    function playBeep() {
-      try {
-        const Ctx = window.AudioContext || window.webkitAudioContext;
-        if (!Ctx) return;
-        const ctx = new Ctx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.frequency.setValueAtTime(880, ctx.currentTime);
-        gain.gain.setValueAtTime(0.25, ctx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.35);
-        osc.start();
-        osc.stop(ctx.currentTime + 0.35);
-      } catch (e) {}
-    }
-
-    function notifyUser(title, body) {
-      try { navigator.vibrate?.([200, 100, 200]); } catch (e) {}
-      playBeep();
-      try {
-        if ('Notification' in window && Notification.permission === 'granted') {
-          new Notification(title, { body });
-        }
-      } catch (e) {}
-    }
-
-    function requestNotifPermission() {
-      try {
-        if ('Notification' in window && Notification.permission === 'default') {
-          Notification.requestPermission();
-        }
-      } catch (e) {}
-    }
-
-    // ==================== NAVIGATION ====================
-    window.switchTab = function(tab) {
+  // ==================== NAVIGATION ====================
+  window.switchTab = function (tab) {
+    try {
       state.activeTab = tab;
       saveState();
-      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
-      const targetView = document.getElementById(`view-${tab}`);
-      if (targetView) targetView.classList.add('active');
-      document.querySelectorAll('.nav-btn').forEach(b => {
-        b.classList.remove('text-hevyBlue', 'font-bold');
-        b.classList.add('text-slate-400', 'font-semibold');
+      var views = document.querySelectorAll('.view');
+      for (var i = 0; i < views.length; i++) views[i].classList.remove('active');
+      var tv = $('view-' + tab);
+      if (tv) tv.classList.add('active');
+      var btns = document.querySelectorAll('.nav-btn');
+      for (var j = 0; j < btns.length; j++) btns[j].classList.remove('active');
+      var nb = $('nav-' + tab);
+      if (nb) nb.classList.add('active');
+      if (tab === 'coach') { var box = $('coachMessages'); if (box) box.scrollTop = box.scrollHeight; }
+    } catch (e) {}
+  };
+
+  // ==================== HOME ====================
+  function renderHome() {
+    var t = getTodayInfo();
+    var set = function (id, txt) { var el = $(id); if (el) el.textContent = txt; };
+    set('headerDate', t.dayName + ', ' + t.dateStr);
+    set('todayDayLabel', 'היום • יום ' + t.dayName + ' ' + t.dateStr);
+    set('todayTitle', t.plan.title);
+    set('todayBadge', t.plan.badge);
+    set('todayDesc', t.plan.desc);
+
+    var strip = $('weekStrip');
+    if (strip) {
+      var html = '';
+      for (var i = 0; i < 7; i++) {
+        var p = SCHEDULE[i], isToday = i === t.dayIdx;
+        html += '<div class="' + (isToday ? 'today' : '') + '"><b class="' + (isToday ? '' : 'c-t3') + '">' + HEB_SHORT[i] + '</b><b class="' + (isToday ? 'c-blue' : p.color) + '">' + p.short + '</b></div>';
+      }
+      strip.innerHTML = html;
+    }
+
+    set('smokeDaysVal', String(state.smokeFreeDays));
+    set('weightVal', Number(state.weight).toFixed(1));
+    var ki = $('kcalInput'), pi = $('protInput');
+    if (ki && document.activeElement !== ki) ki.value = state.kcal || '';
+    if (pi && document.activeElement !== pi) pi.value = state.prot || '';
+    var k = Number(state.kcal) || 0, pr = Number(state.prot) || 0;
+    set('kcalBarLabel', k.toLocaleString('en-US') + ' / 2,250');
+    set('protBarLabel', pr + " / 180 ג'");
+    var kb = $('kcalBar'), pb = $('protBar');
+    if (kb) kb.style.width = Math.min(100, (k / 2250) * 100) + '%';
+    if (pb) pb.style.width = Math.min(100, (pr / 180) * 100) + '%';
+  }
+
+  window.changeSmokeDays = function (delta) {
+    state.smokeFreeDays = Math.max(0, state.smokeFreeDays + delta);
+    saveState(); renderHome();
+    if (delta > 0) toast('יום ' + state.smokeFreeDays + ' נקי מסיגריות!');
+  };
+  window.saveWeight = function () {
+    var inp = $('weightInput');
+    var val = parseFloat(inp && inp.value);
+    if (isNaN(val) || val < 40 || val > 250) { toast('הזן משקל תקין'); return; }
+    state.weight = Math.round(val * 10) / 10;
+    inp.value = '';
+    saveState(); renderHome();
+    toast('משקל עודכן ל-' + state.weight + ' ק"ג');
+  };
+  window.autoSaveNutrition = function () {
+    var ki = $('kcalInput'), pi = $('protInput');
+    state.kcal = Math.max(0, parseInt(ki && ki.value, 10) || 0);
+    state.prot = Math.max(0, parseInt(pi && pi.value, 10) || 0);
+    saveState(); renderHome();
+  };
+  function toggleModal(id, show) { var el = $(id); if (el) el.classList[show ? 'remove' : 'add']('hidden'); }
+  window.openBreathingModal = function () { toggleModal('breathingModal', true); };
+  window.closeBreathingModal = function () { toggleModal('breathingModal', false); };
+  window.openPwaModal = function () { toggleModal('pwaModal', true); };
+  window.closePwaModal = function () { toggleModal('pwaModal', false); };
+
+  // ==================== WORKOUT ====================
+  function recordExerciseHistory(exId) {
+    var sets = state.workoutSets[exId] || [];
+    var done = sets.filter(function (s) { return s.done; });
+    var volume = done.reduce(function (sum, s) { return sum + ((Number(s.weight) || 1) * (Number(s.reps) || 0)); }, 0);
+    var maxWeight = done.reduce(function (mx, s) { return Math.max(mx, Number(s.weight) || 0); }, 0);
+    if (!Array.isArray(state.history[exId])) state.history[exId] = [];
+    var today = getTodayInfo().iso;
+    var arr = state.history[exId];
+    var existing = null;
+    for (var i = 0; i < arr.length; i++) if (arr[i] && arr[i].date === today) existing = arr[i];
+    if (existing) { existing.volume = volume; existing.maxWeight = maxWeight; }
+    else arr.push({ date: today, volume: volume, maxWeight: maxWeight });
+    if (arr.length > 20) arr.shift();
+  }
+
+  function renderWorkout() {
+    var container = $('exercisesContainer');
+    if (!container) return;
+    container.innerHTML = EXERCISES.map(function (ex) {
+      var sets = state.workoutSets[ex.id] || [];
+      var hist = state.history[ex.id];
+      var prevHist = Array.isArray(hist) && hist.length ? hist[hist.length - 1] : null;
+      var prevTxt = prevHist ? (prevHist.maxWeight > 0 ? prevHist.maxWeight + ' ק"ג' : prevHist.volume + ' נפח') : '—';
+      var rows = sets.map(function (s, idx) {
+        return '<div class="setrow ' + (s.done ? 'done' : '') + '">' +
+          '<div class="num ' + (s.done ? 'c-green' : '') + '" style="font-size:12px;font-weight:800">' + (idx + 1) + '</div>' +
+          '<div class="num prev">' + prevTxt + '</div>' +
+          '<input type="number" step="0.5" inputmode="decimal" value="' + s.weight + '" oninput="updateSetVal(\'' + ex.id + '\',' + idx + ',\'weight\',this.value)" onchange="updateSetVal(\'' + ex.id + '\',' + idx + ',\'weight\',this.value)">' +
+          '<input type="number" inputmode="numeric" value="' + s.reps + '" oninput="updateSetVal(\'' + ex.id + '\',' + idx + ',\'reps\',this.value)" onchange="updateSetVal(\'' + ex.id + '\',' + idx + ',\'reps\',this.value)">' +
+          '<button class="tap chk ' + (s.done ? 'on' : '') + '" onclick="toggleSetDone(\'' + ex.id + '\',' + idx + ',' + ex.restSec + ')">✓</button>' +
+          '</div>';
+      }).join('');
+      return '<div class="card stack" style="margin-top:12px">' +
+        '<div class="ex-head"><h3>' + ex.name + '</h3><span class="tag c-t3" style="background:var(--bg);border:1px solid var(--bd)">מנוחה ' + (ex.restSec === 120 ? "2 דק'" : "60 שנ'") + '</span></div>' +
+        '<div><div class="sethead"><div>סט</div><div>קודם</div><div>ק"ג</div><div>' + ex.unit + '</div><div>✓</div></div>' + rows + '</div>' +
+        '<div class="flex"><button class="tap btn c-blue f1" style="font-weight:800;font-size:12px" onclick="addSetRow(\'' + ex.id + '\')">+ הוסף סט</button>' +
+        (sets.length > 1 ? '<button class="tap btn" style="font-size:12px" onclick="removeSetRow(\'' + ex.id + '\')">הסר</button>' : '') +
+        '</div></div>';
+    }).join('');
+    populateChartSelect();
+    renderProgressChart();
+  }
+
+  function populateChartSelect() {
+    var sel = $('chartSelect');
+    if (!sel) return;
+    var cur = sel.value || 'total';
+    var html = '<option value="total">סך נפח אימון (Total Volume)</option>';
+    EXERCISES.forEach(function (ex) { html += '<option value="' + ex.id + '">' + ex.name + '</option>'; });
+    sel.innerHTML = html;
+    sel.value = cur;
+    if (sel.value !== cur) sel.value = 'total';
+  }
+
+  function chartSeries(key) {
+    var byDate = {};
+    var ids = key === 'total' ? EXERCISES.map(function (e) { return e.id; }) : [key];
+    ids.forEach(function (id) {
+      var arr = state.history[id];
+      if (!Array.isArray(arr)) return;
+      arr.forEach(function (h) {
+        if (!h || !h.date) return;
+        byDate[h.date] = (byDate[h.date] || 0) + (Number(h.volume) || 0);
       });
-      const active = document.getElementById(`nav-${tab}`);
-      if (active) {
-        active.classList.remove('text-slate-400', 'font-semibold');
-        active.classList.add('text-hevyBlue', 'font-bold');
-      }
-      if (tab === 'coach') {
-        const box = document.getElementById('coachMessages');
-        box.scrollTop = box.scrollHeight;
-      }
-    };
-
-    // ==================== HOME RENDER & ACTIONS ====================
-    function renderHome() {
-      const t = getTodayInfo();
-      document.getElementById('headerDate').textContent = `יום ${t.dayName}, ${t.dateStr}`;
-      document.getElementById('todayDayLabel').textContent = `היום • יום ${t.dayName} ${t.dateStr}`;
-      document.getElementById('todayTitle').textContent = t.plan.title;
-      document.getElementById('todayBadge').textContent = t.plan.badge;
-      document.getElementById('todayDesc').textContent = t.plan.desc;
-
-      document.getElementById('weekStrip').innerHTML = [0, 1, 2, 3, 4, 5, 6].map(i => {
-        const isToday = i === t.dayIdx;
-        const p = SCHEDULE[i];
-        return `
-          <div class="py-1.5 rounded-xl border ${isToday ? 'bg-hevyBlue/20 border-hevyBlue' : 'bg-[#0B0D10] border-[#222730]'}">
-            <div class="font-bold ${isToday ? 'text-white' : 'text-slate-400'}">${HEB_SHORT[i]}</div>
-            <div class="font-black ${isToday ? 'text-hevyBlue' : p.color}">${p.short}</div>
-          </div>
-        `;
-      }).join('');
-
-      document.getElementById('smokeDaysVal').textContent = state.smokeFreeDays;
-      document.getElementById('weightVal').textContent = Number(state.weight).toFixed(1);
-      document.getElementById('kcalInput').value = state.kcal || '';
-      document.getElementById('protInput').value = state.prot || '';
-
-      const k = Number(state.kcal) || 0;
-      const p = Number(state.prot) || 0;
-      document.getElementById('kcalBarLabel').textContent = `${k.toLocaleString()} / 2,250`;
-      document.getElementById('kcalBar').style.width = `${Math.min(100, (k / 2250) * 100)}%`;
-      document.getElementById('protBarLabel').textContent = `${p} / 180ג'`;
-      document.getElementById('protBar').style.width = `${Math.min(100, (p / 180) * 100)}%`;
-    }
-
-    window.changeSmokeDays = function(delta) {
-      state.smokeFreeDays = Math.max(0, state.smokeFreeDays + delta);
-      saveState();
-      renderHome();
-      if (delta > 0) toast(`יום ${state.smokeFreeDays} נקי מסיגריות!`);
-    };
-
-    window.saveWeight = function() {
-      const val = parseFloat(document.getElementById('weightInput').value);
-      if (isNaN(val) || val < 40 || val > 250) return;
-      state.weight = Number(val.toFixed(1));
-      document.getElementById('weightInput').value = '';
-      saveState();
-      renderHome();
-      toast(`משקל עודכן ל-${state.weight} ק"ג`);
-    };
-
-    window.autoSaveNutrition = function() {
-      state.kcal = Math.max(0, parseInt(document.getElementById('kcalInput').value, 10) || 0);
-      state.prot = Math.max(0, parseInt(document.getElementById('protInput').value, 10) || 0);
-      saveState();
-      renderHome();
-    };
-
-    window.openBreathingModal = () => document.getElementById('breathingModal').classList.remove('hidden');
-    window.closeBreathingModal = () => document.getElementById('breathingModal').classList.add('hidden');
-    window.openPwaModal = () => document.getElementById('pwaModal').classList.remove('hidden');
-    window.closePwaModal = () => document.getElementById('pwaModal').classList.add('hidden');
-
-    // ==================== HEVY-STYLE WORKOUT LOGGER ====================
-    function recordExerciseHistory(exId) {
-      const sets = state.workoutSets[exId] || [];
-      const doneSets = sets.filter(s => s.done);
-      const volume = doneSets.reduce((sum, s) => sum + ((Number(s.weight) || 1) * (Number(s.reps) || 0)), 0);
-      const maxWeight = doneSets.reduce((mx, s) => Math.max(mx, Number(s.weight) || 0), 0);
-      if (!Array.isArray(state.history[exId])) state.history[exId] = [];
-      const today = getTodayInfo().iso;
-      const existing = state.history[exId].find(h => h.date === today);
-      if (existing) {
-        existing.volume = volume;
-        existing.maxWeight = maxWeight;
-      } else {
-        state.history[exId].push({ date: today, volume, maxWeight });
-      }
-      if (state.history[exId].length > 20) state.history[exId].shift();
-    }
-
-    function renderWorkout() {
-      const container = document.getElementById('exercisesContainer');
-      container.innerHTML = EXERCISES.map(ex => {
-        const sets = state.workoutSets[ex.id] || [];
-        const prevHist = (state.history[ex.id] || []).slice(-1)[0];
-        const prevTxt = prevHist ? (prevHist.maxWeight > 0 ? `${prevHist.maxWeight} ק"ג` : `${prevHist.volume} נפח`) : '—';
-
-        const rowsHtml = sets.map((s, idx) => `
-          <div class="grid grid-cols-12 gap-1.5 items-center py-1.5 px-1 rounded-xl ${s.done ? 'bg-okGreen/15' : ''}">
-            <div class="col-span-2 text-center num text-xs font-extrabold ${s.done ? 'text-okGreen' : 'text-slate-300'}">${idx + 1}</div>
-            <div class="col-span-2 text-center num text-[11px] font-semibold text-slate-500">${prevTxt}</div>
-            <div class="col-span-3">
-              <input type="number" step="0.5" inputmode="decimal" value="${s.weight}"
-                oninput="updateSetVal('${ex.id}', ${idx}, 'weight', this.value)"
-                onchange="updateSetVal('${ex.id}', ${idx}, 'weight', this.value)"
-                class="w-full bg-[#0B0D10] border border-[#222730] focus:border-hevyBlue rounded-lg py-2 text-center num text-sm font-bold text-white outline-none" />
-            </div>
-            <div class="col-span-3">
-              <input type="number" inputmode="numeric" value="${s.reps}"
-                oninput="updateSetVal('${ex.id}', ${idx}, 'reps', this.value)"
-                onchange="updateSetVal('${ex.id}', ${idx}, 'reps', this.value)"
-                class="w-full bg-[#0B0D10] border border-[#222730] focus:border-hevyBlue rounded-lg py-2 text-center num text-sm font-bold text-white outline-none" />
-            </div>
-            <div class="col-span-2 flex justify-center">
-              <button onclick="toggleSetDone('${ex.id}', ${idx}, ${ex.restSec})"
-                class="tap w-9 h-9 rounded-xl border flex items-center justify-center font-black text-sm ${
-                  s.done
-                    ? 'bg-okGreen border-okGreen text-[#0B0D10]'
-                    : 'bg-[#0B0D10] border-[#222730] text-slate-400'
-                }">✓</button>
-            </div>
-          </div>
-        `).join('');
-
-        return `
-          <div class="card rounded-2xl p-4 space-y-2.5">
-            <div class="flex items-center justify-between">
-              <h3 class="text-sm font-black text-white">${ex.name}</h3>
-              <span class="text-[10px] font-bold text-slate-400 bg-[#0B0D10] border border-[#222730] px-2 py-0.5 rounded-full">מנוחה ${ex.restSec === 120 ? '2 דק\'' : '60 שנ\''}</span>
-            </div>
-
-            <!-- Table Headers -->
-            <div class="grid grid-cols-12 gap-1.5 text-[10px] font-bold text-slate-400 text-center pb-1 border-b border-[#222730]">
-              <div class="col-span-2">סט</div>
-              <div class="col-span-2">קודם</div>
-              <div class="col-span-3">ק"ג</div>
-              <div class="col-span-3">${ex.unit}</div>
-              <div class="col-span-2">✓</div>
-            </div>
-
-            <div class="space-y-1">${rowsHtml}</div>
-
-            <div class="flex items-center gap-2">
-              <button onclick="addSetRow('${ex.id}')" class="tap flex-1 py-2.5 rounded-xl bg-[#0B0D10] border border-[#222730] hover:border-hevyBlue/60 text-hevyBlue text-xs font-extrabold">
-                + הוסף סט
-              </button>
-              ${sets.length > 1 ? `<button onclick="removeSetRow('${ex.id}')" class="tap px-3.5 py-2.5 rounded-xl bg-[#0B0D10] border border-[#222730] hover:border-courtOrange/60 text-slate-400 hover:text-courtOrange text-xs font-bold">הסר</button>` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      populateChartSelect();
-      renderProgressChart();
-    }
-
-    window.updateSetVal = function(exId, idx, field, val) {
-      if (!state.workoutSets[exId]?.[idx]) return;
-      state.workoutSets[exId][idx][field] = Math.max(0, parseFloat(val) || 0);
-      recordExerciseHistory(exId);
-      saveState();
-      renderProgressChart();
-    };
-
-    window.toggleSetDone = function(exId, idx, restSec) {
-      const s = state.workoutSets[exId]?.[idx];
-      if (!s) return;
-      s.done = !s.done;
-      recordExerciseHistory(exId);
-      saveState();
-      renderWorkout();
-      if (s.done) {
-        const ex = EXERCISES.find(e => e.id === exId);
-        requestNotifPermission();
-        startRestTimer(restSec, ex ? ex.name : 'זמן מנוחה');
-      }
-    };
-
-    window.addSetRow = function(exId) {
-      const arr = state.workoutSets[exId] || [];
-      const last = arr[arr.length - 1] || { weight: 0, reps: 10 };
-      arr.push({ weight: last.weight, reps: last.reps, done: false });
-      state.workoutSets[exId] = arr;
-      saveState();
-      renderWorkout();
-    };
-
-    window.removeSetRow = function(exId) {
-      const arr = state.workoutSets[exId] || [];
-      if (arr.length <= 1) return;
-      arr.pop();
-      state.workoutSets[exId] = arr;
-      recordExerciseHistory(exId);
-      saveState();
-      renderWorkout();
-    };
-    function syncRestTimer() {
-      const endTs = Number(state.restEndTime) || 0;
-      const bar = document.getElementById('restBar');
-      if (!bar) return;
-      if (!endTs) {
-        bar.classList.add('hidden');
-        clearInterval(restInterval);
-        restInterval = null;
-        return;
-      }
-      const rem = Math.max(0, Math.ceil((endTs - Date.now()) / 1000));
-      if (rem <= 0) {
-        state.restEndTime = 0;
-        state.restTotalSeconds = 0;
-        state.restLabel = '';
-        saveState();
-        clearInterval(restInterval);
-        restInterval = null;
-        bar.classList.add('hidden');
-        notifyUser('COURTBACK • סיום מנוחה', 'המנוחה הסתיימה — מוכן לסט הבא!');
-        toast('המנוחה הסתיימה!');
-        return;
-      }
-      bar.classList.remove('hidden');
-      document.getElementById('restClock').textContent = fmtMMSS(rem);
-    }
-
-    function startRestTimer(seconds, label = 'זמן מנוחה') {
-      state.restTotalSeconds = seconds;
-      state.restLabel = label;
-      state.restEndTime = Date.now() + seconds * 1000;
-      saveState();
-      syncRestTimer();
-      clearInterval(restInterval);
-      restInterval = setInterval(syncRestTimer, 250);
-    }
-
-    function tickRestTimer() {
-      syncRestTimer();
-    }
-
-    window.adjustRest = function(deltaSec) {
-      const endTs = Number(state.restEndTime) || 0;
-      if (!endTs) return;
-      state.restEndTime = Math.max(Date.now() + 1000, endTs + deltaSec * 1000);
-      saveState();
-      syncRestTimer();
-    };
-
-    window.skipRest = function() {
-      state.restEndTime = 0;
-      state.restTotalSeconds = 0;
-      state.restLabel = '';
-      saveState();
-      clearInterval(restInterval);
-      restInterval = null;
-      document.getElementById('restBar').classList.add('hidden');
-    };
-
-    // ==================== BACKGROUND-SAFE RUN INTERVAL TIMER ====================
-    const RUN_QUEUE = (() => {
-      const q = [{ label: 'חימום הליכה', sec: 240, round: 0, color: 'text-hevyBlue' }];
-      for (let i = 1; i <= 10; i++) {
-        q.push({ label: 'ריצה (8.0–8.5 קמ"ש)', sec: 30, round: i, color: 'text-courtOrange' });
-        q.push({ label: 'הליכה מהירה', sec: 90, round: i, color: 'text-okGreen' });
-      }
-      q.push({ label: 'הליכת שחרור', sec: 180, round: 11, color: 'text-hevyBlue' });
-      return q;
-    })();
-
-    let runTimerHandle = null;
-    function getRunState() {
-      try {
-        return JSON.parse(localStorage.getItem(RUN_KEY)) || { active: false, idx: 0, stepEndTs: 0, pausedRem: RUN_QUEUE[0].sec };
-      } catch (e) {
-        return { active: false, idx: 0, stepEndTs: 0, pausedRem: RUN_QUEUE[0].sec };
-      }
-    }
-    function saveRunState(rs) {
-      try { localStorage.setItem(RUN_KEY, JSON.stringify(rs)); } catch (e) {}
-    }
-
-    window.toggleRunTimer = function() {
-      requestNotifPermission();
-      const rs = getRunState();
-      if (rs.active) {
-        rs.pausedRem = Math.max(0, Math.ceil((rs.stepEndTs - Date.now()) / 1000));
-        rs.active = false;
-        saveRunState(rs);
-        clearInterval(runTimerHandle);
-      } else {
-        rs.stepEndTs = Date.now() + (rs.pausedRem || RUN_QUEUE[rs.idx].sec) * 1000;
-        rs.active = true;
-        saveRunState(rs);
-        clearInterval(runTimerHandle);
-        runTimerHandle = setInterval(tickRunTimer, 250);
-      }
-      tickRunTimer();
-    };
-
-    window.resetRunTimer = function() {
-      clearInterval(runTimerHandle);
-      saveRunState({ active: false, idx: 0, stepEndTs: 0, pausedRem: RUN_QUEUE[0].sec });
-      tickRunTimer();
-    };
-
-    function tickRunTimer() {
-      let rs = getRunState();
-      if (rs.active) {
-        while (rs.active && Date.now() >= rs.stepEndTs) {
-          rs.idx++;
-          if (rs.idx >= RUN_QUEUE.length) {
-            rs = { active: false, idx: 0, stepEndTs: 0, pausedRem: RUN_QUEUE[0].sec };
-            saveRunState(rs);
-            clearInterval(runTimerHandle);
-            notifyUser('COURTBACK • ריצה הושלמה', 'כל הכבוד! סיימת את אימון האינטרוולים.');
-            toast('אימון הריצה הושלם!');
-            break;
-          }
-          rs.stepEndTs += RUN_QUEUE[rs.idx].sec * 1000;
-          notifyUser('COURTBACK', RUN_QUEUE[rs.idx].label);
-        }
-        saveRunState(rs);
-      }
-
-      const cur = RUN_QUEUE[rs.idx] || RUN_QUEUE[0];
-      const nxt = RUN_QUEUE[rs.idx + 1];
-      const rem = rs.active ? Math.max(0, Math.ceil((rs.stepEndTs - Date.now()) / 1000)) : rs.pausedRem;
-    // Recalculate timers immediately when returning to the app & flush state when leaving
-    function handleResume() {
-      loadState();
-      updateStorageBadge();
-      renderHome();
-      renderWorkout();
-      syncRestTimer();
-      if (Number(state.restEndTime) > Date.now() && !restInterval) {
-        restInterval = setInterval(syncRestTimer, 250);
-      }
-      tickRunTimer();
-    }
-    document.addEventListener('visibilitychange', () => {
-      if (document.visibilityState === 'hidden') {
-        saveState();
-      } else if (document.visibilityState === 'visible') {
-        handleResume();
-      }
     });
-    window.addEventListener('pagehide', saveState);
-    window.addEventListener('beforeunload', saveState);
-    window.addEventListener('focus', handleResume);
-    window.addEventListener('pageshow', handleResume);
+    return Object.keys(byDate).sort().map(function (d) { return { date: d, v: byDate[d] }; });
+  }
 
-    // ==================== INSTANT LOCAL COACH ====================
-    function getCoachReply(msg) {
-      const t = getTodayInfo();
-      const m = (msg || '').toLowerCase();
-      if (m.includes('אימון') || m.includes('היום') || m.includes('מה עושים')) {
-        return `היום יום ${t.dayName} (${t.dateStr}). התוכנית: ${t.plan.title}. ${t.plan.desc}`;
-      }
-      if (m.includes('סיגר') || m.includes('חשק') || m.includes('קרייבינג')) {
-        return `אתה על ${state.smokeFreeDays} ימים נקיים. גל החשק הוא 3 דקות בלבד — קח 5 נשימות סרעפת (4 שנ' שאיפה, 2 החזקה, 6 נשיפה), שתה כוס מים קרים ושטוף פנים. אתה מחזיק את זה.`;
-      }
-      if (m.includes('מתיח') || m.includes('גב')) {
-        return `נשארים רק עם תנועות פשוטות ובטוחות: 1) 5 דק' הליכה רגועה. 2) משיכת ברכיים לחזה בשכיבה: 2×20–30 שנ' לכל צד. 3) חתול-פרה (Cat-Cow) עדין: 2×8–10 חזרות איטיות. אם כואב — עוצרים.`;
-      }
-      return `קיבלתי, אחי. היום בתוכנית: ${t.plan.title}. שמור על קצב עבודה נקי וגב תחתון יציב — כל הנתונים שלך נשמרים אוטומטית.`;
+  function renderProgressChart() {
+    var svg = $('progressSvg'), badge = $('chartBadge'), sel = $('chartSelect');
+    if (!svg) return;
+    var pts = chartSeries((sel && sel.value) || 'total').slice(-12);
+    if (pts.length === 0) {
+      svg.innerHTML = '<text x="150" y="55" fill="#64748B" font-size="12" text-anchor="middle">סמן סטים כדי לראות התקדמות</text>';
+      if (badge) badge.textContent = 'בסיס';
+      return;
     }
+    var max = Math.max.apply(null, pts.map(function (p) { return p.v; })) || 1;
+    var min = Math.min.apply(null, pts.map(function (p) { return p.v; }));
+    if (max === min) { min = 0; }
+    var xs = function (i) { return pts.length === 1 ? 150 : 10 + (280 * i) / (pts.length - 1); };
+    var ys = function (v) { return 90 - ((v - min) / (max - min || 1)) * 75; };
+    var line = pts.map(function (p, i) { return xs(i).toFixed(1) + ',' + ys(p.v).toFixed(1); }).join(' ');
+    var dots = pts.map(function (p, i) { return '<circle cx="' + xs(i).toFixed(1) + '" cy="' + ys(p.v).toFixed(1) + '" r="3.5" fill="#2F80ED"/>'; }).join('');
+    svg.innerHTML = '<line x1="10" y1="90" x2="290" y2="90" stroke="#222730" stroke-width="1"/>' +
+      (pts.length > 1 ? '<polyline points="' + line + '" fill="none" stroke="#2F80ED" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>' : '') + dots;
+    if (badge) badge.textContent = Math.round(pts[pts.length - 1].v).toLocaleString('en-US');
+  }
+  window.renderProgressChart = renderProgressChart;
 
-    function renderCoach() {
-      const box = document.getElementById('coachMessages');
-      box.innerHTML = state.coachChat.map(c => c.role === 'user'
-        ? `<div class="self-start max-w-[85%] bg-hevyBlue text-white rounded-2xl rounded-tr-sm px-3.5 py-2.5 text-xs font-bold">${c.text}</div>`
-        : `<div class="self-end max-w-[88%] bg-[#0B0D10] border border-[#222730] text-slate-200 rounded-2xl rounded-tl-sm px-3.5 py-2.5 text-xs leading-relaxed">${c.text}</div>`
-      ).join('');
-      box.scrollTop = box.scrollHeight;
+  window.updateSetVal = function (exId, idx, field, val) {
+    var s = state.workoutSets[exId] && state.workoutSets[exId][idx];
+    if (!s) return;
+    s[field] = Math.max(0, parseFloat(val) || 0);
+    recordExerciseHistory(exId);
+    saveState();
+    renderProgressChart();
+  };
+  window.toggleSetDone = function (exId, idx, restSec) {
+    var s = state.workoutSets[exId] && state.workoutSets[exId][idx];
+    if (!s) return;
+    s.done = !s.done;
+    recordExerciseHistory(exId);
+    saveState();
+    renderWorkout();
+    if (s.done) {
+      var ex = EXERCISES.filter(function (e) { return e.id === exId; })[0];
+      requestNotifPermission();
+      startRestTimer(restSec, ex ? ex.name : 'זמן מנוחה');
     }
+  };
+  window.addSetRow = function (exId) {
+    var arr = state.workoutSets[exId] || [];
+    var last = arr[arr.length - 1] || { weight: 0, reps: 10 };
+    arr.push({ weight: last.weight, reps: last.reps, done: false });
+    state.workoutSets[exId] = arr;
+    saveState(); renderWorkout();
+  };
+  window.removeSetRow = function (exId) {
+    var arr = state.workoutSets[exId] || [];
+    if (arr.length <= 1) return;
+    arr.pop();
+    recordExerciseHistory(exId);
+    saveState(); renderWorkout();
+  };
 
-    window.askCoach = function(text) {
-      state.coachChat.push({ role: 'user', text });
-      state.coachChat.push({ role: 'coach', text: getCoachReply(text) });
-      if (state.coachChat.length > 30) state.coachChat = state.coachChat.slice(-30);
+  // ==================== REST TIMER (Date.now based) ====================
+  var restInterval = null;
+  function stopRestInterval() { if (restInterval) { clearInterval(restInterval); restInterval = null; } }
+  function syncRestTimer() {
+    var bar = $('restBar');
+    if (!bar) return;
+    var endTs = Number(state.restEndTime) || 0;
+    if (!endTs) { bar.classList.add('hidden'); stopRestInterval(); return; }
+    var rem = Math.ceil((endTs - Date.now()) / 1000);
+    if (rem <= 0) {
+      state.restEndTime = 0; state.restTotalSeconds = 0; state.restLabel = '';
       saveState();
-      renderCoach();
-    };
-
-    window.handleCoachSubmit = function(e) {
-      e.preventDefault();
-      const inp = document.getElementById('coachInput');
-      const text = inp.value.trim();
-      if (!text) return;
-      inp.value = '';
-      window.askCoach(text);
-    };
-
-    window.clearCoach = function() {
-      state.coachChat = [];
-      saveState();
-      loadState();
-      renderCoach();
-    };
-
-    // ==================== BOOT ====================
-    function initApp() {
-      loadState();
-      updateStorageBadge();
-      renderHome();
-      renderWorkout();
-      renderCoach();
-      window.switchTab(state.activeTab || 'home');
-      syncRestTimer();
-      if (Number(state.restEndTime) > Date.now()) {
-        clearInterval(restInterval);
-        restInterval = setInterval(syncRestTimer, 250);
-      }
-      tickRunTimer();
-      if (getRunState().active) {
-        clearInterval(runTimerHandle);
-        runTimerHandle = setInterval(tickRunTimer, 250);
-      }
+      stopRestInterval();
+      bar.classList.add('hidden');
+      notifyUser('COURTBACK • סיום מנוחה', 'המנוחה הסתיימה — מוכן לסט הבא!');
+      toast('המנוחה הסתיימה!');
+      return;
     }
+    bar.classList.remove('hidden');
+    var rc = $('restClock'); if (rc) rc.textContent = fmtMMSS(rem);
+    var rl = $('restLabel'); if (rl) rl.textContent = state.restLabel || 'זמן מנוחה';
+  }
+  function ensureRestInterval() {
+    if (Number(state.restEndTime) > Date.now()) {
+      if (!restInterval) restInterval = setInterval(syncRestTimer, 250);
+    }
+  }
+  function startRestTimer(seconds, label) {
+    state.restTotalSeconds = seconds;
+    state.restLabel = label || 'זמן מנוחה';
+    state.restEndTime = Date.now() + seconds * 1000;
+    saveState();
+    syncRestTimer();
+    stopRestInterval();
+    ensureRestInterval();
+  }
+  window.adjustRest = function (deltaSec) {
+    var endTs = Number(state.restEndTime) || 0;
+    if (!endTs) return;
+    state.restEndTime = Math.max(Date.now() + 1000, endTs + deltaSec * 1000);
+    saveState(); syncRestTimer();
+  };
+  window.skipRest = function () {
+    state.restEndTime = 0; state.restTotalSeconds = 0; state.restLabel = '';
+    saveState(); stopRestInterval();
+    var bar = $('restBar'); if (bar) bar.classList.add('hidden');
+  };
 
-    if (document.readyState === 'loading') {
-      document.addEventListener('DOMContentLoaded', initApp);
+  // ==================== RUN TIMER (Date.now based) ====================
+  var runTimerHandle = null;
+  function defaultRun() { return { active: false, idx: 0, stepEndTs: 0, pausedRem: RUN_QUEUE[0].sec }; }
+  function getRunState() {
+    try {
+      var rs = JSON.parse(lsGet(RUN_KEY));
+      if (!rs || typeof rs !== 'object') return defaultRun();
+      rs.idx = Math.max(0, Math.min(RUN_QUEUE.length - 1, Math.floor(num(rs.idx, 0))));
+      rs.active = !!rs.active;
+      rs.stepEndTs = num(rs.stepEndTs, 0);
+      rs.pausedRem = num(rs.pausedRem, RUN_QUEUE[rs.idx].sec);
+      return rs;
+    } catch (e) { return defaultRun(); }
+  }
+  function saveRunState(rs) { try { lsSet(RUN_KEY, JSON.stringify(rs)); } catch (e) {} }
+  function stopRunInterval() { if (runTimerHandle) { clearInterval(runTimerHandle); runTimerHandle = null; } }
+
+  window.toggleRunTimer = function () {
+    requestNotifPermission();
+    var rs = getRunState();
+    if (rs.active) {
+      rs.pausedRem = Math.max(1, Math.ceil((rs.stepEndTs - Date.now()) / 1000));
+      rs.active = false;
+      saveRunState(rs);
+      stopRunInterval();
     } else {
-      initApp();
+      rs.stepEndTs = Date.now() + (rs.pausedRem || RUN_QUEUE[rs.idx].sec) * 1000;
+      rs.active = true;
+      saveRunState(rs);
+      stopRunInterval();
+      runTimerHandle = setInterval(tickRunTimer, 250);
     }
-  </script>
+    tickRunTimer();
+  };
+  window.resetRunTimer = function () {
+    stopRunInterval();
+    saveRunState(defaultRun());
+    tickRunTimer();
+  };
+
+  function tickRunTimer() {
+    var rs = getRunState();
+    if (rs.active) {
+      var changed = false;
+      while (rs.active && Date.now() >= rs.stepEndTs) {
+        rs.idx++;
+        if (rs.idx >= RUN_QUEUE.length) {
+          rs = defaultRun();
+          saveRunState(rs);
+          stopRunInterval();
+          notifyUser('COURTBACK • ריצה הושלמה', 'כל הכבוד! סיימת את אימון האינטרוולים.');
+          toast('אימון הריצה הושלם!');
+          changed = false;
+          break;
+        }
+        rs.stepEndTs += RUN_QUEUE[rs.idx].sec * 1000;
+        changed = true;
+        notifyUser('COURTBACK', RUN_QUEUE[rs.idx].label);
+      }
+      if (changed) saveRunState(rs);
+    }
+    var cur = RUN_QUEUE[rs.idx] || RUN_QUEUE[0];
+    var rem = rs.active ? Math.max(0, Math.ceil((rs.stepEndTs - Date.now()) / 1000)) : rs.pausedRem;
+    var el;
+    if ((el = $('runClock'))) el.textContent = fmtMMSS(rem);
+    if ((el = $('runRoundPill'))) el.textContent = 'סבב ' + cur.round + ' / ' + RUN_ROUNDS;
+    if ((el = $('runPhaseBadge'))) { el.textContent = cur.label; el.className = cur.cls; el.style.fontWeight = '900'; }
+    if ((el = $('runNextLabel'))) el.textContent = cur.next;
+    if ((el = $('runPlayBtn'))) el.textContent = rs.active ? '⏸ השהה' : (rs.idx === 0 && rem === RUN_QUEUE[0].sec ? '▶ התחל אימון' : '▶ המשך');
+  }
+
+  // ==================== COACH (offline) ====================
+  function getCoachReply(msg) {
+    var t = getTodayInfo();
+    var m = (msg || '').toLowerCase();
+    if (m.indexOf('סיגר') >= 0 || m.indexOf('חשק') >= 0 || m.indexOf('קרייבינג') >= 0) {
+      return 'אתה על ' + state.smokeFreeDays + ' ימים נקיים. גל החשק נמשך כ-3 דקות. קח 5 נשימות סרעפת (4 שנ\' שאיפה, 2 החזקה, 6 נשיפה), שתה כוס מים קרים ושטוף פנים. אחרי זה תסמן את זה באפליקציה, כי זה ניצחון.';
+    }
+    if (m.indexOf('מתיח') >= 0 || m.indexOf('גב') >= 0) {
+      return 'תנועות פשוטות ובטוחות: 1) 5 דק\' הליכה רגועה. 2) משיכת ברכיים לחזה בשכיבה: 2×20–30 שנ\' לכל צד. 3) חתול-פרה עדין: 2×8–10 חזרות איטיות. אם יש כאב חד, עוצרים.';
+    }
+    if (m.indexOf('אימון') >= 0 || m.indexOf('היום') >= 0 || m.indexOf('מה עושים') >= 0) {
+      return 'היום יום ' + t.dayName + ' (' + t.dateStr + '). התוכנית: ' + t.plan.title + '. ' + t.plan.desc;
+    }
+    if (m.indexOf('משקל') >= 0 || m.indexOf('ירידה') >= 0 || m.indexOf('קלוריות') >= 0) {
+      return 'המשקל יורד מגירעון קלורי עקבי, לא מהרואיות. תישאר סביב 2,250 קק"ל ו-180 גרם חלבון, וספור צעדים ואימונים. שקילה פעם ביום באותה שעה, והמגמה היא מה שחשוב.';
+    }
+    return 'קיבלתי. היום בתוכנית: ' + t.plan.title + '. שמור על קצב עבודה נקי וגב תחתון יציב. הנתונים שלך נשמרים אוטומטית.';
+  }
+
+  function renderCoach() {
+    var box = $('coachMessages');
+    if (!box) return;
+    box.innerHTML = state.coachChat.map(function (c) {
+      return '<div class="msg ' + (c.role === 'user' ? 'user' : 'coach') + '">' + esc(c.text) + '</div>';
+    }).join('');
+    box.scrollTop = box.scrollHeight;
+  }
+  window.askCoach = function (text) {
+    state.coachChat.push({ role: 'user', text: text });
+    state.coachChat.push({ role: 'coach', text: getCoachReply(text) });
+    if (state.coachChat.length > 30) state.coachChat = state.coachChat.slice(-30);
+    saveState(); renderCoach();
+  };
+  window.handleCoachSubmit = function (e) {
+    try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {}
+    var inp = $('coachInput');
+    var text = inp ? inp.value.trim() : '';
+    if (!text) return false;
+    inp.value = '';
+    window.askCoach(text);
+    return false;
+  };
+  window.clearCoach = function () {
+    state.coachChat = [];
+    var t = getTodayInfo();
+    state.coachChat.push({ role: 'coach', text: 'התחלנו מחדש. היום יום ' + t.dayName + ' (' + t.dateStr + '). מה על הפרק?' });
+    saveState(); renderCoach();
+  };
+
+  // ==================== BOOT ====================
+  function renderAll() {
+    safe(renderHome);
+    safe(renderWorkout);
+    safe(renderCoach);
+    safe(updateStorageBadge);
+  }
+
+  function handleResume() {
+    safe(function () {
+      // לא דורסים את מצב הזיכרון אם הוא חדש יותר; טוענים רק אם האחסון מכיל נתונים
+      var raw = lsGet(STORAGE_KEY);
+      if (raw) { loadState(); }
+      renderAll();
+      syncRestTimer();
+      ensureRestInterval();
+      tickRunTimer();
+      if (getRunState().active && !runTimerHandle) runTimerHandle = setInterval(tickRunTimer, 250);
+    });
+  }
+
+  function initApp() {
+    // 1) התאריך והתוכנית מוצגים מיד, לפני כל דבר אחר
+    safe(renderHome);
+    // 2) אחסון ומצב
+    safe(checkLocalStorage);
+    safe(loadState);
+    // 3) רינדור מלא
+    renderAll();
+    safe(function () { window.switchTab(state.activeTab || 'home'); });
+    safe(syncRestTimer);
+    safe(ensureRestInterval);
+    safe(tickRunTimer);
+    safe(function () { if (getRunState().active) { stopRunInterval(); runTimerHandle = setInterval(tickRunTimer, 250); } });
+  }
+
+  try {
+    document.addEventListener('visibilitychange', function () {
+      if (document.visibilityState === 'hidden') safe(saveState);
+      else handleResume();
+    });
+    window.addEventListener('pagehide', function () { safe(saveState); });
+    window.addEventListener('pageshow', function () { handleResume(); });
+    window.addEventListener('focus', function () { handleResume(); });
+  } catch (e) {}
+
+  // אף שגיאה לא צריכה להקפיא את הממשק
+  window.addEventListener('error', function () {});
+
+  // התאריך נקבע לפני הכול, גם אם משהו אחר ייכשל
+  safe(function () {
+    var t = getTodayInfo();
+    var h = $('headerDate'); if (h) h.textContent = t.dayName + ', ' + t.dateStr;
+  });
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', initApp);
+  else initApp();
+})();
+</script>
 </body>
 </html>
