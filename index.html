@@ -231,9 +231,20 @@ svg.chart{width:100%;height:112px;overflow:visible;display:block}
   <!-- COACH -->
   <section id="view-coach" class="view">
     <div class="card between" style="align-items:center;padding:14px">
-      <div><h2>המאמן שלך • שיחה ישירה</h2><p class="small">תגובה מיידית, בלי אינטרנט • מותאם ללו"ז ולגב התחתון</p></div>
+      <div><h2>המאמן שלך • שיחה ישירה</h2><p id="coachMode" class="small">מצב אופליין</p></div>
       <button class="tap btn" style="padding:6px 12px;font-size:11px" onclick="clearCoach()">נקה</button>
     </div>
+    <details id="aiSettings" class="card" style="padding:12px 14px">
+      <summary style="font-size:12px;font-weight:800;cursor:pointer">⚙️ הגדרות מאמן AI</summary>
+      <div class="stack" style="margin-top:10px">
+        <p class="small" style="line-height:1.7">כדי שהמאמן יענה באמת (ולא בתשובות קבועות), הדבק מפתח API של Anthropic מ-console.anthropic.com. המפתח נשמר רק בטלפון שלך, לא ב-GitHub ולא בנתוני האפליקציה. השיחות עוברות ישירות ל-Anthropic ועולות כמה אגורות להודעה.</p>
+        <input id="aiKeyInput" type="text" placeholder="sk-ant-..." autocomplete="off" autocapitalize="off" spellcheck="false" style="direction:ltr;text-align:left;font-size:12px">
+        <div class="flex">
+          <button class="tap btn blue f1" style="font-size:12px" onclick="saveAiKey()">שמור והפעל</button>
+          <button id="aiRemoveBtn" class="tap btn hidden" style="font-size:12px" onclick="removeAiKey()">הסר מפתח</button>
+        </div>
+      </div>
+    </details>
     <div id="coachMessages" class="card"></div>
     <div class="chips">
       <button class="tap chip c-blue" style="background:rgba(47,128,237,.15);border-color:rgba(47,128,237,.35)" onclick="askCoach('מה האימון שלי היום?')">מה האימון שלי היום?</button>
@@ -880,13 +891,116 @@ svg.chart{width:100%;height:112px;overflow:visible;display:block}
     if (!box) return;
     box.innerHTML = state.coachChat.map(function (c) {
       return '<div class="msg ' + (c.role === 'user' ? 'user' : 'coach') + '">' + esc(c.text) + '</div>';
-    }).join('');
+    }).join('') + (aiBusy ? '<div class="msg coach c-t3">המאמן כותב...</div>' : '');
     box.scrollTop = box.scrollHeight;
+    updateCoachMode();
   }
+
+  // ---------- AI coach (Anthropic API, key kept only in this device's localStorage) ----------
+  var AI_KEY_STORE = 'courtback_ai_key'; // בכוונה מחוץ ל-state וליתר window.name כדי שלא יזלוג
+  var AI_MODEL = 'claude-sonnet-5-5';
+  var aiBusy = false;
+  function getAiKey() { return lsGet(AI_KEY_STORE) || ''; }
+  function updateCoachMode() {
+    var on = !!getAiKey();
+    var el = $('coachMode');
+    if (el) { el.textContent = on ? 'מאמן AI פעיל • זקוק לאינטרנט' : 'מצב אופליין • תשובות מובנות (הפעל AI בהגדרות)'; el.style.color = on ? 'var(--green)' : ''; }
+    var rb = $('aiRemoveBtn'); if (rb) rb.classList[on ? 'remove' : 'add']('hidden');
+  }
+  window.saveAiKey = function () {
+    var i = $('aiKeyInput');
+    var k = i ? i.value.trim() : '';
+    if (k.indexOf('sk-ant-') !== 0 || k.length < 20) { toast('המפתח לא נראה תקין'); return; }
+    if (!lsSet(AI_KEY_STORE, k)) { toast('האחסון חסום בדפדפן, אי אפשר לשמור מפתח'); return; }
+    i.value = '';
+    var d = $('aiSettings'); if (d) d.open = false;
+    updateCoachMode();
+    toast('מאמן AI הופעל');
+  };
+  window.removeAiKey = function () {
+    try { window.localStorage.removeItem(AI_KEY_STORE); } catch (e) {}
+    updateCoachMode();
+    toast('המפתח הוסר');
+  };
+
+  function coachSystemPrompt() {
+    var t = getTodayInfo();
+    var doneLines = [];
+    EXERCISES.forEach(function (ex) {
+      var sets = (state.workoutSets[ex.id] || []).filter(function (s) { return s.done; });
+      if (sets.length) doneLines.push(ex.name + ': ' + sets.map(function (s) { return s.weight + 'ק"ג×' + s.reps; }).join(', '));
+    });
+    return [
+      'אתה המאמן האישי של דור, בן 24, 186 ס"מ, משקל נוכחי ' + Number(state.weight).toFixed(1) + ' ק"ג (יעד: ירידה במשקל).',
+      'דור שיחק כדורסל 12 שנה עד גיל 18 ורוצה לחזור לכושר משחק של 5 על 5: רגליים חזקות (שמירה וקפיצה), גב תחתון חזק וסיבולת לב-ריאה. הוא עובד א\'–ה\' בערך 08:00–17:00 ומתאמן בערבים בחדר כושר, ומעדיף ריצה על הליכון.',
+      'הוא הפסיק לעשן אחרי 6 שנים וכרגע ברצף של ' + state.smokeFreeDays + ' ימים נקיים. תזונה: יעד ~2,250 קק"ל ו~180 ג\' חלבון, והוא מתעד ב-MyNetDiary.',
+      'מצב היום: יום ' + t.dayName + ' ' + t.dateStr + '. התוכנית: ' + t.plan.title + ' (' + t.plan.desc + '). תזונה שהוזנה היום: ' + (Number(state.kcal) || 0) + ' קק"ל, ' + (Number(state.prot) || 0) + ' ג\' חלבון. סטים שבוצעו היום: ' + (doneLines.length ? doneLines.join(' | ') : 'עדיין אין') + '.',
+      'סגנון: עברית טבעית, ישיר, ענייני ובגובה העיניים, מעודד בלי קיטש ובלי סיסמאות. תשובות קצרות (עד כ-5 משפטים) אלא אם ביקשו הרחבה. אפשר לשאול שאלה אחת בחזרה כשזה עוזר. אל תמציא מספרים. אל תחזור על כל הרקע של דור בכל תשובה.',
+      'כשדור מתאר חשק לעשן: תהיה נוכח ופרקטי. הגל נמשך כ-3 דקות. הצע נשימה 4-2-6, מים קרים, שינוי מקום או פעולה קצרה, ושאל מה הצית. אל תטיף ואל תבייש. אם הוא עישן, תעזור לו להתחיל מחדש בלי דרמה ולהבין מה הוביל לזה, והיום הוא עדיין יום אחד אחרי.',
+      'בכל הנוגע לגב התחתון: אתה לא רופא. כאב חד, הקרנה לרגל, נימול או חולשה: לעצור ולפנות לרופא. שמור על חיזוק הדרגתי (לא קפיצות או ריצה אינטנסיבית מדי מהר, במיוחד עם המשקל הנוכחי).',
+      'אם דור מביע מצוקה נפשית קשה או מחשבות לפגוע בעצמו, קח את זה ברצינות, תישאר איתו בשיחה, ועודד אותו לפנות עכשיו למישהו קרוב או לער"ן (קו 1201, בחיוג או בצ\'אט) ובמצב מסוכן למוקד 101.'
+    ].join('\n');
+  }
+
+  function buildAiMessages() {
+    var msgs = [];
+    state.coachChat.forEach(function (c) {
+      var role = c.role === 'user' ? 'user' : 'assistant';
+      var last = msgs[msgs.length - 1];
+      if (last && last.role === role) last.content += '\n' + c.text;
+      else msgs.push({ role: role, content: c.text });
+    });
+    msgs = msgs.slice(-12);
+    while (msgs.length && msgs[0].role !== 'user') msgs.shift();
+    return msgs;
+  }
+
+  function askAi(userText) {
+    var key = getAiKey();
+    aiBusy = true; renderCoach();
+    var ctl = ('AbortController' in window) ? new AbortController() : null;
+    var timer = setTimeout(function () { try { if (ctl) ctl.abort(); } catch (e) {} }, 30000);
+    return fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      signal: ctl ? ctl.signal : undefined,
+      headers: {
+        'content-type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-access': 'true'
+      },
+      body: JSON.stringify({ model: AI_MODEL, max_tokens: 600, system: coachSystemPrompt(), messages: buildAiMessages() })
+    }).then(function (res) {
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        if (!res.ok) { var err = new Error((data && data.error && data.error.message) || ('HTTP ' + res.status)); err.status = res.status; throw err; }
+        var txt = (data.content || []).map(function (b) { return b && b.type === 'text' ? b.text : ''; }).join('').trim();
+        if (!txt) throw new Error('empty');
+        return txt;
+      });
+    }).then(function (txt) {
+      state.coachChat.push({ role: 'coach', text: txt });
+    }).catch(function (e) {
+      var why = (e && e.status === 401) ? 'המפתח נדחה (401). בדוק אותו בהגדרות' :
+        (e && e.status === 429) ? 'עומס או מגבלת שימוש. נסה שוב עוד רגע' :
+        (e && e.status === 400 && /credit|balance/i.test(e.message || '')) ? 'אין יתרה בחשבון ה-API' :
+        (e && e.name === 'AbortError') ? 'התשובה התעכבה יותר מדי' : 'אין חיבור לשרת';
+      toast(why);
+      state.coachChat.push({ role: 'coach', text: '(מצב אופליין: ' + why + ')\n' + getCoachReply(userText) });
+    }).then(function () {
+      clearTimeout(timer);
+      aiBusy = false;
+      if (state.coachChat.length > 30) state.coachChat = state.coachChat.slice(-30);
+      saveState(); renderCoach();
+    });
+  }
+
   window.askCoach = function (text) {
+    if (aiBusy) { toast('המאמן עוד עונה...'); return; }
     state.coachChat.push({ role: 'user', text: text });
-    state.coachChat.push({ role: 'coach', text: getCoachReply(text) });
     if (state.coachChat.length > 30) state.coachChat = state.coachChat.slice(-30);
+    saveState(); renderCoach();
+    if (getAiKey()) { askAi(text); return; }
+    state.coachChat.push({ role: 'coach', text: getCoachReply(text) });
     saveState(); renderCoach();
   };
   window.handleCoachSubmit = function (e) {
